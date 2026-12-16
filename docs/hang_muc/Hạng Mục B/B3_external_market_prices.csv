@@ -1,0 +1,13 @@
+sku_id,sku_name,unit,bhx_list_price_vnd,winmart_ref_vnd,coopmart_ref_vnd,cho_dau_moi_ref_vnd,source_url,collected_date
+F001,Rau muống,bó 500g,14000,15500,14000,12500,winmart.vn; sggp.org.vn,2026-12-16
+F002,Cải ngọt,bó 500g,16000,18000,15500,13000,winmart.vn; sggp.org.vn,2026-12-16
+F003,Cải xanh,bó 500g,16000,17500,15000,12000,sggp.org.vn; tuoitre.vn,2026-12-16
+F004,Xà lách thủy canh,gói 300g,22000,21000,19000,15000,sggp.org.vn; winmart.vn,2026-12-16
+F005,Mồng tơi,bó 500g,14000,32000,29000,24000,tuoitre.vn; sggp.org.vn,2026-12-16
+F006,Rau dền,bó 500g,14000,27000,25000,20000,tuoitre.vn; sggp.org.vn,2026-12-16
+F015,Hành lá,bó 100g,6000,99000,92000,78000,vnexpress.net; sggp.org.vn,2026-12-16
+F016,Ớt hiểm,khay 100g,8000,88000,82000,70000,vnexpress.net; sggp.org.vn,2026-12-16
+F018,Cam sành,túi 1kg,35000,56000,52000,44000,winmart.vn; congly.vn,2026-12-16
+F025,Sườn non heo,khay 300g,62000,82000,79000,65000,congly.vn; sggp.org.vn,2026-12-16
+F026,Thịt heo xay,khay 300g,40000,74000,70000,58000,congly.vn; tuoitre.vn,2026-12-16
+F028,Chân giò heo,khay 500g,55000,125000,118000,98000,congly.vn; sggp.org.vn,2026-12-16

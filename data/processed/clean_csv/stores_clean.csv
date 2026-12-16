@@ -1,0 +1,51 @@
+﻿store_id,store_name,district,open_date,area_m2,dc_id,district_raw,is_new_2025
+BHX001,Bách Hóa Xanh Nguyễn Hữu Thọ Quận 7,Quận 7,2022-09-14,270,DC_A,Quận 7,False
+BHX002,Bách Hóa Xanh Hậu Giang Quận 8,Quận 8,2020-04-05,244,DC_B,Quận 8,False
+BHX003,Bách Hóa Xanh Tên Lửa Bình Tân,Bình Tân,2022-08-22,191,DC_A,Bình Tân,False
+BHX004,Bách Hóa Xanh Phan Đăng Lưu Tân Phú,Tân Phú,2021-04-28,270,DC_B,Q.7,False
+BHX005,Bách Hóa Xanh Lê Văn Khương Gò Vấp,Gò Vấp,2020-03-18,318,DC_A,Gò Vấp,False
+BHX006,Bách Hóa Xanh Huỳnh Tấn Phát Bình Thạnh,Bình Thạnh,2021-08-11,313,DC_B,Bình Thạnh,False
+BHX007,Bách Hóa Xanh Quang Trung Thủ Đức,Thủ Đức,2020-10-01,172,DC_A,Thủ Đức,False
+BHX008,Bách Hóa Xanh Kha Vạn Cân Quận 12,Quận 12,2019-09-26,203,DC_B,Quận 12,False
+BHX009,Bách Hóa Xanh Lũy Bán Bích Tân Bình,Tân Bình,2020-02-10,259,DC_A,Tân Bình,False
+BHX010,Bách Hóa Xanh Nguyễn Văn Linh Phú Nhuận,Phú Nhuận,2021-03-21,267,DC_B,quận 8 ,False
+BHX011,Bách Hóa Xanh Kha Vạn Cân Nhà Bè,Nhà Bè,2020-05-17,260,DC_A,Nhà Bè,False
+BHX012,Bách Hóa Xanh Nơ Trang Long Hóc Môn,Hóc Môn,2020-03-06,188,DC_B,Hóc Môn,False
+BHX013,Bách Hóa Xanh Cộng Hòa Bình Chánh,Bình Chánh,2021-02-07,262,DC_A,Bình Chánh,False
+BHX014,Bách Hóa Xanh Nguyễn Hữu Thọ Quận 6,Quận 6,2022-10-31,157,DC_B,Quận 6,False
+BHX015,Bách Hóa Xanh Nơ Trang Long Quận 7,Quận 7,2022-12-02,309,DC_A,Quận 7,False
+BHX016,Bách Hóa Xanh Lũy Bán Bích Quận 8,Quận 8,2022-05-31,154,DC_B,Quận 8,False
+BHX017,Bách Hóa Xanh Nguyễn Văn Linh Bình Tân,Bình Tân,2023-01-23,268,DC_A,Bình Tân,False
+BHX018,Bách Hóa Xanh Phan Đăng Lưu Tân Phú,Tân Phú,2023-01-07,263,DC_B,Tân Phú,False
+BHX019,Bách Hóa Xanh Nguyễn Hữu Thọ Gò Vấp,Gò Vấp,2022-09-15,165,DC_A,Gò Vấp,False
+BHX020,Bách Hóa Xanh Nguyễn Văn Linh Bình Thạnh,Bình Thạnh,2020-11-27,299,DC_B,Bình Thạnh,False
+BHX021,Bách Hóa Xanh Lê Văn Lương Thủ Đức,Thủ Đức,2022-04-10,301,DC_A,Thủ Đức,False
+BHX022,Bách Hóa Xanh Nguyễn Văn Linh Quận 12,Quận 12,2021-08-25,183,DC_B,Quận 12,False
+BHX023,Bách Hóa Xanh Huỳnh Tấn Phát Tân Bình,Tân Bình,2023-01-02,240,DC_A,Tân Bình,False
+BHX024,Bách Hóa Xanh Lũy Bán Bích Phú Nhuận,Phú Nhuận,2020-04-28,259,DC_B,Phú Nhuận,False
+BHX025,Bách Hóa Xanh Quang Trung Nhà Bè,Nhà Bè,2019-12-25,211,DC_A,Nhà Bè,False
+BHX026,Bách Hóa Xanh Lê Văn Khương Hóc Môn,Hóc Môn,2021-05-20,313,DC_B,Hóc Môn,False
+BHX027,Bách Hóa Xanh Lê Văn Lương Bình Chánh,Bình Chánh,2022-10-09,270,DC_A,Bình Chánh,False
+BHX028,Bách Hóa Xanh Lê Văn Khương Quận 6,Quận 6,2021-02-01,248,DC_B,Quận 6,False
+BHX029,Bách Hóa Xanh Nơ Trang Long Quận 7,Quận 7,2022-03-31,263,DC_A,Quận 7,False
+BHX030,Bách Hóa Xanh Huỳnh Tấn Phát Quận 8,Quận 8,2022-07-08,183,DC_B,Quận 8,False
+BHX031,Bách Hóa Xanh Nguyễn Văn Linh Bình Tân,Bình Tân,2019-11-27,279,DC_A,Bình Tân,False
+BHX032,Bách Hóa Xanh Huỳnh Tấn Phát Tân Phú,Tân Phú,2019-06-24,291,DC_B,Tân Phú,False
+BHX033,Bách Hóa Xanh Lũy Bán Bích Gò Vấp,Gò Vấp,2023-04-05,319,DC_A,Gò Vấp,False
+BHX034,Bách Hóa Xanh Lũy Bán Bích Bình Thạnh,Bình Thạnh,2022-07-13,176,DC_B,Bình Thạnh,False
+BHX035,Bách Hóa Xanh Hậu Giang Thủ Đức,Thủ Đức,2021-07-20,278,DC_A,Thủ Đức,False
+BHX036,Bách Hóa Xanh Lê Văn Khương Quận 12,Quận 12,2021-08-14,230,DC_B,Quận 12,False
+BHX037,Bách Hóa Xanh Lê Văn Khương Tân Bình,Tân Bình,2021-11-06,270,DC_A,Tân Bình,False
+BHX038,Bách Hóa Xanh Nguyễn Hữu Thọ Phú Nhuận,Phú Nhuận,2022-04-03,315,DC_B,Phú Nhuận,False
+BHX039,Bách Hóa Xanh Nơ Trang Long Nhà Bè,Nhà Bè,2020-03-10,248,DC_A,Nhà Bè,False
+BHX040,Bách Hóa Xanh Kha Vạn Cân Hóc Môn,Hóc Môn,2021-10-25,283,DC_B,Hóc Môn,False
+BHX041,Bách Hóa Xanh Hậu Giang Bình Chánh,Bình Chánh,2023-01-20,181,DC_A,Bình Chánh,False
+BHX042,Bách Hóa Xanh Lũy Bán Bích Quận 6,Quận 6,2022-01-27,190,DC_B,Quận 6,False
+BHX043,Bách Hóa Xanh Hà Huy Giáp Quận 7,Quận 7,2025-04-04,235,DC_A,Quận 7,True
+BHX044,Bách Hóa Xanh Tên Lửa Quận 8,Quận 8,2025-08-15,187,DC_B,Quận 8,True
+BHX045,Bách Hóa Xanh Quang Trung Bình Tân,Bình Tân,2025-05-02,221,DC_A,Bình Tân,True
+BHX046,Bách Hóa Xanh Huỳnh Tấn Phát Tân Phú,Tân Phú,2025-07-24,281,DC_B,Tân Phú,True
+BHX047,Bách Hóa Xanh Lũy Bán Bích Gò Vấp,Gò Vấp,2025-03-08,224,DC_A,Gò Vấp,True
+BHX048,Bách Hóa Xanh Kha Vạn Cân Bình Thạnh,Bình Thạnh,2025-05-20,218,DC_B,Bình Thạnh,True
+BHX049,Bách Hóa Xanh Lê Văn Lương Thủ Đức,Thủ Đức,2025-08-07,175,DC_A,Thủ Đức,True
+BHX050,Bách Hóa Xanh Nơ Trang Long Quận 12,Quận 12,2025-03-15,259,DC_B,Quận 12,True

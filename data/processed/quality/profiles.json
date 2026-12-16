@@ -1,0 +1,856 @@
+{
+ "stores": {
+  "table": "stores",
+  "rows": 50,
+  "columns": 6,
+  "column_profiles": [
+   {
+    "column": "store_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 50,
+    "sample": [
+     "BHX001",
+     "BHX002",
+     "BHX003",
+     "BHX004",
+     "BHX005"
+    ],
+    "min": "BHX001",
+    "max": "BHX050"
+   },
+   {
+    "column": "store_name",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 44,
+    "sample": [
+     "Bách Hóa Xanh Nguyễn Hữu Thọ Quận 7",
+     "Bách Hóa Xanh Hậu Giang Quận 8",
+     "Bách Hóa Xanh Tên Lửa Bình Tân",
+     "Bách Hóa Xanh Phan Đăng Lưu Tân Phú",
+     "Bách Hóa Xanh Lê Văn Khương Gò Vấp"
+    ],
+    "min": "Bách Hóa Xanh Cộng Hòa Bình Chánh",
+    "max": "Bách Hóa Xanh Tên Lửa Quận 8"
+   },
+   {
+    "column": "district",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 16,
+    "sample": [
+     "Quận 7",
+     "Quận 8",
+     "Bình Tân",
+     "Q.7",
+     "Gò Vấp"
+    ],
+    "min": "Bình Chánh",
+    "max": "quận 8 "
+   },
+   {
+    "column": "open_date",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 50,
+    "sample": [
+     "2022-09-14",
+     "2020-04-05",
+     "2022-08-22",
+     "2021-04-28",
+     "2020-03-18"
+    ],
+    "min": "2019-06-24",
+    "max": "2025-08-15"
+   },
+   {
+    "column": "area_m2",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 41,
+    "sample": [
+     "270",
+     "244",
+     "191",
+     "318",
+     "313"
+    ],
+    "min": 154.0,
+    "max": 319.0,
+    "mean": 243.26,
+    "median": 259.0,
+    "n_negative": 0,
+    "n_zero": 0
+   },
+   {
+    "column": "dc_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 2,
+    "sample": [
+     "DC_A",
+     "DC_B"
+    ],
+    "min": "DC_A",
+    "max": "DC_B"
+   }
+  ],
+  "duplicate_full_rows": 0,
+  "duplicate_keys": 0,
+  "file_size_bytes": 4096,
+  "file_modified": "2026-12-16T14:19:48"
+ },
+ "products": {
+  "table": "products",
+  "rows": 400,
+  "columns": 8,
+  "column_profiles": [
+   {
+    "column": "sku_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 400,
+    "sample": [
+     "F001",
+     "F002",
+     "F003",
+     "F004",
+     "F005"
+    ],
+    "min": "D001",
+    "max": "F040"
+   },
+   {
+    "column": "sku_name",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 400,
+    "sample": [
+     "Rau muống",
+     "Cải ngọt",
+     "Cải xanh",
+     "Xà lách thủy canh",
+     "Mồng tơi"
+    ],
+    "min": "Ba rọi heo",
+    "max": "Ức gà phi lê"
+   },
+   {
+    "column": "category",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 19,
+    "sample": [
+     "Rau lá",
+     "Rau củ",
+     "Trái cây",
+     "Thịt heo",
+     "Thịt gà"
+    ],
+    "min": "Bánh kẹo",
+    "max": "Đồ uống có cồn"
+   },
+   {
+    "column": "unit",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 18,
+    "sample": [
+     "bó 500g",
+     "gói 300g",
+     "bó 300g",
+     "khay 500g",
+     "túi 500g"
+    ],
+    "min": "bó 100g",
+    "max": "vỉ"
+   },
+   {
+    "column": "is_fresh",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 2,
+    "sample": [
+     "1",
+     "0"
+    ],
+    "min": 0.0,
+    "max": 1.0,
+    "mean": 0.1,
+    "median": 0.0,
+    "n_negative": 0,
+    "n_zero": 360
+   },
+   {
+    "column": "shelf_life_days",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 11,
+    "sample": [
+     "1",
+     "4",
+     "6",
+     "8",
+     "2"
+    ],
+    "min": 1.0,
+    "max": 540.0,
+    "mean": 265.88,
+    "median": 180.0,
+    "n_negative": 0,
+    "n_zero": 0
+   },
+   {
+    "column": "list_price",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 160,
+    "sample": [
+     "14000",
+     "16000",
+     "22000",
+     "17000",
+     "15000"
+    ],
+    "min": 6000.0,
+    "max": 178000.0,
+    "mean": 83612.5,
+    "median": 78500.0,
+    "n_negative": 0,
+    "n_zero": 0
+   },
+   {
+    "column": "unit_cost",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 344,
+    "sample": [
+     "10900",
+     "12100",
+     "15700",
+     "10200",
+     "10800"
+    ],
+    "min": 4700.0,
+    "max": 154100.0,
+    "mean": 67976.75,
+    "median": 63250.0,
+    "n_negative": 0,
+    "n_zero": 0
+   }
+  ],
+  "duplicate_full_rows": 0,
+  "duplicate_keys": 0,
+  "file_size_bytes": 32184,
+  "file_modified": "2026-12-16T14:19:42"
+ },
+ "daily_sales": {
+  "table": "daily_sales",
+  "rows": 1294945,
+  "columns": 7,
+  "column_profiles": [
+   {
+    "column": "date",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 727,
+    "sample": [
+     "2024-01-01",
+     "2024-01-02",
+     "2024-01-03",
+     "2024-01-04",
+     "2024-01-05"
+    ],
+    "min": "2024-01-01",
+    "max": "2025-12-31"
+   },
+   {
+    "column": "store_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 50,
+    "sample": [
+     "BHX001",
+     "BHX002",
+     "BHX003",
+     "BHX004",
+     "BHX005"
+    ],
+    "min": "BHX001",
+    "max": "BHX050"
+   },
+   {
+    "column": "sku_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 80,
+    "sample": [
+     "F001",
+     "F002",
+     "F003",
+     "F004",
+     "F005"
+    ],
+    "min": "F001",
+    "max": "f040"
+   },
+   {
+    "column": "units_sold",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 54,
+    "sample": [
+     "22",
+     "23",
+     "14",
+     "17",
+     "7"
+    ],
+    "min": 0.0,
+    "max": 53.0,
+    "mean": 9.6652,
+    "median": 9.0,
+    "n_negative": 0,
+    "n_zero": 6052
+   },
+   {
+    "column": "unit_price",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 111,
+    "sample": [
+     "14000",
+     "16000",
+     "22000",
+     "17000",
+     "15000"
+    ],
+    "min": 0.0,
+    "max": 145000.0,
+    "mean": 39342.4556,
+    "median": 38000.0,
+    "n_negative": 0,
+    "n_zero": 535
+   },
+   {
+    "column": "revenue",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 1230,
+    "sample": [
+     "308000",
+     "368000",
+     "238000",
+     "98000",
+     "170000"
+    ],
+    "min": 0.0,
+    "max": 2240000.0,
+    "mean": 325619.0627,
+    "median": 266000.0,
+    "n_negative": 0,
+    "n_zero": 6583
+   },
+   {
+    "column": "promo_id",
+    "dtype": "str",
+    "missing": 1256988,
+    "missing_pct": 97.069,
+    "n_unique": 168,
+    "sample": [
+     "",
+     "KM0104",
+     "KM0053",
+     "KM0157",
+     "KM0115"
+    ],
+    "min": "",
+    "max": "KM0170"
+   }
+  ],
+  "duplicate_full_rows": 2582,
+  "duplicate_keys": 2585,
+  "file_size_bytes": 51096642,
+  "file_modified": "2026-12-16T14:19:48"
+ },
+ "daily_inventory": {
+  "table": "daily_inventory",
+  "rows": 1292560,
+  "columns": 7,
+  "column_profiles": [
+   {
+    "column": "date",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 727,
+    "sample": [
+     "2024-01-01",
+     "2024-01-02",
+     "2024-01-03",
+     "2024-01-04",
+     "2024-01-05"
+    ],
+    "min": "2024-01-01",
+    "max": "2025-12-31"
+   },
+   {
+    "column": "store_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 100,
+    "sample": [
+     "BHX001",
+     "BHX002",
+     "BHX003",
+     "BHX004",
+     "BHX005"
+    ],
+    "min": "BHX001",
+    "max": "bhx-050"
+   },
+   {
+    "column": "sku_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 40,
+    "sample": [
+     "F001",
+     "F002",
+     "F003",
+     "F005",
+     "F006"
+    ],
+    "min": "F001",
+    "max": "F040"
+   },
+   {
+    "column": "opening_qty",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 36,
+    "sample": [
+     "0",
+     "2",
+     "4",
+     "3",
+     "5"
+    ],
+    "min": 0.0,
+    "max": 38.0,
+    "mean": 1.5976,
+    "median": 0.0,
+    "n_negative": 0,
+    "n_zero": 908310
+   },
+   {
+    "column": "received_qty",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 55,
+    "sample": [
+     "30",
+     "25",
+     "17",
+     "14",
+     "18"
+    ],
+    "min": 0.0,
+    "max": 54.0,
+    "mean": 11.0272,
+    "median": 10.0,
+    "n_negative": 0,
+    "n_zero": 116
+   },
+   {
+    "column": "waste_qty",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 56,
+    "sample": [
+     "8",
+     "2",
+     "7",
+     "0",
+     "4"
+    ],
+    "min": -17.0,
+    "max": 44.0,
+    "mean": 1.3574,
+    "median": 0.0,
+    "n_negative": 673,
+    "n_zero": 717572
+   },
+   {
+    "column": "closing_qty",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 36,
+    "sample": [
+     "0",
+     "2",
+     "4",
+     "3",
+     "5"
+    ],
+    "min": 0.0,
+    "max": 38.0,
+    "mean": 1.6002,
+    "median": 0.0,
+    "n_negative": 0,
+    "n_zero": 907659
+   }
+  ],
+  "duplicate_full_rows": 0,
+  "duplicate_keys": 0,
+  "file_size_bytes": 40876490,
+  "file_modified": "2026-12-16T14:19:37"
+ },
+ "promotions": {
+  "table": "promotions",
+  "rows": 170,
+  "columns": 6,
+  "column_profiles": [
+   {
+    "column": "promo_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 170,
+    "sample": [
+     "KM0001",
+     "KM0002",
+     "KM0003",
+     "KM0004",
+     "KM0005"
+    ],
+    "min": "KM0001",
+    "max": "KM0170"
+   },
+   {
+    "column": "sku_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 39,
+    "sample": [
+     "F004",
+     "F033",
+     "F030",
+     "F008",
+     "F022"
+    ],
+    "min": "F001",
+    "max": "F040"
+   },
+   {
+    "column": "start_date",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 155,
+    "sample": [
+     "2024-12-07",
+     "2024-06-23",
+     "2025-09-20",
+     "2025-02-02",
+     "2025-09-03"
+    ],
+    "min": "2024-01-12",
+    "max": "2025-12-17"
+   },
+   {
+    "column": "end_date",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 151,
+    "sample": [
+     "2024-12-09",
+     "2024-06-27",
+     "2025-09-22",
+     "2025-02-04",
+     "2025-09-05"
+    ],
+    "min": "2024-01-14",
+    "max": "2025-12-23"
+   },
+   {
+    "column": "discount_pct",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 5,
+    "sample": [
+     "25",
+     "15",
+     "20",
+     "30",
+     "10"
+    ],
+    "min": 10.0,
+    "max": 30.0,
+    "mean": 19.5,
+    "median": 20.0,
+    "n_negative": 0,
+    "n_zero": 0
+   },
+   {
+    "column": "mechanic",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 3,
+    "sample": [
+     "Mua 2 giảm thêm",
+     "Giá sốc cuối tuần",
+     "Giảm giá trực tiếp"
+    ],
+    "min": "Giá sốc cuối tuần",
+    "max": "Mua 2 giảm thêm"
+   }
+  ],
+  "duplicate_full_rows": 0,
+  "duplicate_keys": 0,
+  "file_size_bytes": 10296,
+  "file_modified": "2026-12-16T14:19:46"
+ },
+ "deliveries": {
+  "table": "deliveries",
+  "rows": 32314,
+  "columns": 7,
+  "column_profiles": [
+   {
+    "column": "delivery_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 32314,
+    "sample": [
+     "GH000001",
+     "GH000002",
+     "GH000003",
+     "GH000004",
+     "GH000005"
+    ],
+    "min": "GH000001",
+    "max": "GH032314"
+   },
+   {
+    "column": "date",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 727,
+    "sample": [
+     "2024-01-01",
+     "2024-01-02",
+     "2024-01-03",
+     "2024-01-04",
+     "2024-01-05"
+    ],
+    "min": "2024-01-01",
+    "max": "2025-12-31"
+   },
+   {
+    "column": "store_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 50,
+    "sample": [
+     "BHX001",
+     "BHX002",
+     "BHX003",
+     "BHX004",
+     "BHX005"
+    ],
+    "min": "BHX001",
+    "max": "BHX050"
+   },
+   {
+    "column": "dc_id",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 2,
+    "sample": [
+     "DC_A",
+     "DC_B"
+    ],
+    "min": "DC_A",
+    "max": "DC_B"
+   },
+   {
+    "column": "planned_arrival",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 1454,
+    "sample": [
+     "2024-01-01 05:30",
+     "2024-01-01 05:45",
+     "2024-01-02 05:30",
+     "2024-01-02 05:45",
+     "2024-01-03 05:30"
+    ],
+    "min": "2024-01-01 05:30",
+    "max": "2025-12-31 05:45"
+   },
+   {
+    "column": "actual_arrival",
+    "dtype": "str",
+    "missing": 324,
+    "missing_pct": 1.003,
+    "n_unique": 28725,
+    "sample": [
+     "01/01/2024 05:46",
+     "2024-01-01 07:27",
+     "01/01/2024 05:37",
+     "2024-01-01 08:24",
+     "2024-01-01 06:51"
+    ],
+    "min": "",
+    "max": "31/12/2025 09:43"
+   },
+   {
+    "column": "cases",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 75,
+    "sample": [
+     "48",
+     "36",
+     "34",
+     "30",
+     "52"
+    ],
+    "min": 9.0,
+    "max": 84.0,
+    "mean": 37.298,
+    "median": 33.0,
+    "n_negative": 0,
+    "n_zero": 0
+   }
+  ],
+  "duplicate_full_rows": 0,
+  "duplicate_keys": 0,
+  "file_size_bytes": 2224550,
+  "file_modified": "2026-12-16T14:19:40"
+ },
+ "weather": {
+  "table": "weather",
+  "rows": 731,
+  "columns": 4,
+  "column_profiles": [
+   {
+    "column": "date",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 731,
+    "sample": [
+     "2024-01-01",
+     "2024-01-02",
+     "2024-01-03",
+     "2024-01-04",
+     "2024-01-05"
+    ],
+    "min": "2024-01-01",
+    "max": "2025-12-31"
+   },
+   {
+    "column": "rain_mm",
+    "dtype": "str",
+    "missing": 11,
+    "missing_pct": 1.505,
+    "n_unique": 202,
+    "sample": [
+     "0.0",
+     "20.0",
+     "7.9",
+     "3.5",
+     "0.6"
+    ],
+    "min": 0.0,
+    "max": 86.9,
+    "mean": 7.1088,
+    "median": 0.0,
+    "n_negative": 0,
+    "n_zero": 441
+   },
+   {
+    "column": "temp_max_c",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 83,
+    "sample": [
+     "29.7",
+     "30.4",
+     "29.9",
+     "30.7",
+     "30.0"
+    ],
+    "min": 26.7,
+    "max": 35.9,
+    "mean": 31.2053,
+    "median": 31.1,
+    "n_negative": 0,
+    "n_zero": 0
+   },
+   {
+    "column": "humidity_pct",
+    "dtype": "str",
+    "missing": 0,
+    "missing_pct": 0.0,
+    "n_unique": 40,
+    "sample": [
+     "72",
+     "74",
+     "70",
+     "64",
+     "78"
+    ],
+    "min": 57.0,
+    "max": 99.0,
+    "mean": 77.0383,
+    "median": 77.0,
+    "n_negative": 0,
+    "n_zero": 0
+   }
+  ],
+  "duplicate_full_rows": 0,
+  "duplicate_keys": 0,
+  "file_size_bytes": 17003,
+  "file_modified": "2026-12-16T14:19:51"
+ }
+}

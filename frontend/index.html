@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshFlow AI – Nền tảng quản trị & tối ưu hàng tươi sống | BHX-SC-DA-02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: {
+              sage: '#D8E2DC',
+              peach: '#FFE5D9',
+              pinkLight: '#FFCAD4',
+              pink: '#F4ACB7',
+              mauve: '#9D8189',
+              bg: '#FAF8F7',
+              ink: '#40363A',
+              muted: '#806F75',
+            }
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-[#FAF8F7] text-[#40363A] font-sans antialiased selection:bg-[#FFCAD4] selection:text-[#40363A]">
+
+  <!-- Continuous Ambient Pastel Blobs Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-1" data-parallax="0.06"></div>
+    <div class="ambient-blob blob-2" data-parallax="-0.05"></div>
+    <div class="ambient-blob blob-3" data-parallax="0.04"></div>
+  </div>
+
+  <!-- Standalone Workflow Shell (Homepage, Upload, Review, Processing, Session Gate) -->
+  <div id="standalone-root" class="relative z-10 hidden"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-[#40363A]/35 backdrop-blur-xs z-40 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- Main Dashboard Shell -->
+  <div id="dashboard-shell" class="relative z-10 min-h-screen flex hidden">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 flex flex-col transform -translate-x-full lg:translate-x-0 shadow-lg">
+      <!-- Brand Header -->
+      <div class="px-4 py-4 border-b border-[#9D8189]/20 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-md shrink-0" style="background: var(--gradient-cta)">
+            <i data-lucide="sprout" class="w-5 h-5 text-white"></i>
+          </div>
+          <div class="sb-text truncate">
+            <div class="font-extrabold text-sm text-[#40363A] leading-tight">FreshFlow AI</div>
+            <div class="text-[11px] text-[#9D8189] font-semibold">BHX-SC-DA-02 • 50 CH</div>
+          </div>
+        </div>
+        <button onclick="toggleDesktopSidebar()" class="hidden lg:inline-flex p-1.5 rounded-lg hover:bg-[#FFCAD4]/50 text-[#9D8189] transition" title="Thu gọn / Mở rộng menu">
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+        <button class="lg:hidden p-1.5 rounded-lg hover:bg-[#FFCAD4]/50 text-[#9D8189]" onclick="toggleMobileSidebar(false)" aria-label="Đóng menu">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-3 space-y-1 text-[13px]">
+        <button data-page="overview" title="1. Tổng quan" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">1. Tổng quan</span>
+        </button>
+        <button data-page="waste" title="2. Hàng hủy & hết hàng" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">2. Hàng hủy & hết hàng</span>
+        </button>
+        <button data-page="root-cause" title="3. Phân tích nguyên nhân" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="search-check" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">3. Phân tích nguyên nhân</span>
+        </button>
+        <button data-page="forecast" title="4. Dự báo & đặt hàng" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">4. Dự báo & đặt hàng</span>
+        </button>
+        <button data-page="stores" title="5. Phân tích cửa hàng" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="store" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">5. Phân tích cửa hàng</span>
+        </button>
+        <button data-page="agent" title="6. AI Agent" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="bot" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">6. AI Agent</span>
+          <span class="sb-text ml-auto text-[10px] px-1.5 py-0.5 rounded-md bg-[#FFCAD4] text-[#40363A] font-bold">AI</span>
+        </button>
+        <button data-page="quality" title="7. Chất lượng dữ liệu" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">7. Chất lượng dữ liệu</span>
+        </button>
+        <button data-page="workflow" title="8. Quy trình vận hành" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">8. Quy trình vận hành</span>
+        </button>
+        <button data-page="reports" title="9. Báo cáo & xuất dữ liệu" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">9. Báo cáo & xuất dữ liệu</span>
+        </button>
+        <button data-page="settings" title="10. Cài đặt" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+          <span class="sb-text truncate">10. Cài đặt</span>
+        </button>
+      </nav>
+
+      <!-- Footer Info -->
+      <div class="sb-text p-3.5 border-t border-[#9D8189]/20 text-[11px] text-[#806F75] space-y-2">
+        <div class="flex items-center gap-1.5 font-semibold text-[#40363A]">
+          <span class="w-2 h-2 rounded-full bg-[#F4ACB7]"></span>
+          <span id="sidebar-session-badge">Batch Snapshot: 2024–2025</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="goRoute('/workflow/upload')" class="btn-pastel flex-1 py-1.5 px-2 text-[11px]">Tải dữ liệu mới</button>
+          <button onclick="goRoute('/')" class="btn-sage py-1.5 px-2.5 text-[11px]" title="Về Trang chủ">Trang chủ</button>
+        </div>
+        <div class="text-[10px] leading-relaxed opacity-85">
+          Dữ liệu mô phỏng học tập DA301. Không phải số liệu chính thức của Bách Hóa Xanh.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div id="dashboard-main" class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 glass border-b border-[#9D8189]/20 px-4 lg:px-6 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button class="lg:hidden p-2 rounded-xl btn-pastel" onclick="toggleMobileSidebar(true)" aria-label="Mở menu">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <div id="breadcrumb" class="text-xs text-[#806F75] flex items-center gap-1.5">
+                <span>FreshFlow AI</span>
+                <span>/</span>
+                <span class="text-[#9D8189] font-bold">Tổng quan</span>
+              </div>
+              <h1 id="page-title" class="text-lg font-extrabold text-[#40363A] leading-tight">Tổng quan hoạt động hàng tươi sống</h1>
+            </div>
+          </div>
+
+          <!-- Global Filters -->
+          <div id="global-filters" class="flex flex-wrap items-center gap-2 text-xs">
+            <select id="flt-period" class="flt-select" title="Khoảng thời gian">
+              <option value="ALL">Toàn kỳ (2024–2025)</option>
+              <option value="2025">Năm 2025</option>
+              <option value="2024">Năm 2024</option>
+              <option value="2025-Q4">Quý 4/2025</option>
+              <option value="2025-Q3">Quý 3/2025</option>
+              <option value="2025-12">Tháng 12/2025</option>
+              <option value="2025-09">Tháng 09/2025</option>
+            </select>
+            <select id="flt-store" class="flt-select" title="Cửa hàng">
+              <option value="ALL">Tất cả 50 cửa hàng</option>
+            </select>
+            <select id="flt-category" class="flt-select" title="Nhóm hàng">
+              <option value="ALL">Tất cả 7 nhóm hàng</option>
+            </select>
+            <button id="btn-refresh" onclick="refreshCurrentPage()" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Làm mới</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Page Content -->
+      <main id="app-content" class="flex-1 p-4 lg:p-6 max-w-[1600px] w-full mx-auto fade-in"></main>
+    </div>
+  </div>
+
+  <!-- Reusable Glassmorphic Modal -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-[#40363A]/45 backdrop-blur-xs hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-2xl border border-[#FFCAD4] max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-[#9D8189]/20 flex items-center justify-between" style="background: linear-gradient(135deg, #FAF8F7, #FFE5D9)">
+        <h3 id="modal-title" class="font-bold text-base text-[#40363A]">Chi tiết</h3>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-[#FFCAD4]/60 text-[#40363A] transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto flex-1 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl text-white text-sm shadow-xl flex items-center gap-2"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/pages_workflow.js"></script>
+  <script src="/static/js/pages_core.js"></script>
+  <script src="/static/js/pages_ops.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

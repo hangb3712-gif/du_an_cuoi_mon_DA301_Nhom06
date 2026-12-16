@@ -1,0 +1,401 @@
+﻿sku_id,sku_name,category,unit,is_fresh,shelf_life_days,list_price,unit_cost,cat_group
+F001,Rau muống,Rau lá,bó 500g,1,1,14000.0,10900.0,Rau
+F002,Cải ngọt,Rau lá,bó 500g,1,1,16000.0,12100.0,Rau
+F003,Cải xanh,Rau lá,bó 500g,1,1,16000.0,10900.0,Rau
+F004,Xà lách thủy canh,Rau lá,gói 300g,1,1,22000.0,15700.0,Rau
+F005,Mồng tơi,Rau lá,bó 500g,1,1,14000.0,10200.0,Rau
+F006,Rau dền,Rau lá,bó 500g,1,1,14000.0,10800.0,Rau
+F007,Cải thìa,Rau lá,bó 500g,1,1,17000.0,11900.0,Rau
+F008,Rau má,Rau lá,bó 300g,1,1,15000.0,11800.0,Rau
+F009,Cà chua,Rau củ,khay 500g,1,4,18000.0,12700.0,Rau
+F010,Dưa leo,Rau củ,khay 500g,1,4,15000.0,11600.0,Rau
+F011,Cà rốt,Rau củ,túi 500g,1,6,16000.0,12500.0,Rau
+F012,Khoai tây,Rau củ,túi 1kg,1,8,32000.0,22000.0,Rau
+F013,Bí đỏ,Rau củ,trái,1,8,25000.0,17400.0,Rau
+F014,Su su,Rau củ,túi 500g,1,4,13000.0,9300.0,Rau
+F015,Hành lá,Rau củ,bó 100g,1,2,6000.0,4700.0,Rau
+F016,Ớt hiểm,Rau củ,khay 100g,1,4,8000.0,5800.0,Rau
+F017,Chuối già,Trái cây,nải,1,3,28000.0,21300.0,Trái cây
+F018,Cam sành,Trái cây,túi 1kg,1,6,35000.0,27500.0,Trái cây
+F019,Dưa hấu,Trái cây,trái,1,6,38000.0,28300.0,Trái cây
+F020,Xoài cát Hòa Lộc,Trái cây,kg,1,3,65000.0,44800.0,Trái cây
+F021,Thanh long ruột đỏ,Trái cây,kg,1,4,42000.0,28900.0,Trái cây
+F022,Bưởi da xanh,Trái cây,trái,1,8,70000.0,55100.0,Trái cây
+F023,Ba rọi heo,Thịt heo,khay 300g,1,1,52000.0,40300.0,Thịt
+F024,Nạc vai heo,Thịt heo,khay 300g,1,1,46000.0,35500.0,Thịt
+F025,Sườn non heo,Thịt heo,khay 300g,1,1,62000.0,47200.0,Thịt
+F026,Thịt heo xay,Thịt heo,khay 300g,1,1,40000.0,31700.0,Thịt
+F027,Cốt lết heo,Thịt heo,khay 300g,1,1,45000.0,32500.0,Thịt
+F028,Chân giò heo,Thịt heo,khay 500g,1,1,55000.0,38600.0,Thịt
+F029,Nạc dăm heo,Thịt heo,khay 300g,1,1,48000.0,32600.0,Thịt
+F030,Đùi gà góc tư,Thịt gà,khay 500g,1,1,45000.0,33000.0,Thịt
+F031,Ức gà phi lê,Thịt gà,khay 500g,1,1,52000.0,39100.0,Thịt
+F032,Cánh gà,Thịt gà,khay 500g,1,1,50000.0,37600.0,Thịt
+F033,Gà ta nguyên con,Thịt gà,con,1,1,145000.0,111900.0,Thịt
+F034,Cá basa phi lê,Cá và hải sản,khay 500g,1,1,42000.0,31700.0,Cá & hải sản
+F035,Cá diêu hồng,Cá và hải sản,con,1,1,58000.0,44400.0,Cá & hải sản
+F036,Tôm thẻ,Cá và hải sản,khay 300g,1,1,72000.0,53500.0,Cá & hải sản
+F037,Mực ống,Cá và hải sản,khay 300g,1,1,78000.0,58000.0,Cá & hải sản
+F038,Cá thu cắt khúc,Cá và hải sản,khay 300g,1,1,85000.0,62200.0,Cá & hải sản
+F039,Trứng gà 10 quả,Trứng,vỉ,1,14,32000.0,22600.0,Trứng
+F040,Trứng vịt 10 quả,Trứng,vỉ,1,14,38000.0,29900.0,Trứng
+D001,"Gạo, bột – mặt hàng 001","Gạo, bột",kg,0,365,174000.0,132400.0,Hàng khô/khác
+D002,"Mì, miến, phở khô – mặt hàng 002","Mì, miến, phở khô",gói,0,90,50000.0,42200.0,Hàng khô/khác
+D003,Dầu ăn – mặt hàng 003,Dầu ăn,chai,0,365,8000.0,6100.0,Hàng khô/khác
+D004,Gia vị – mặt hàng 004,Gia vị,chai,0,540,9000.0,6900.0,Hàng khô/khác
+D005,Sữa và chế phẩm – mặt hàng 005,Sữa và chế phẩm,hộp,0,540,116000.0,90300.0,Hàng khô/khác
+D006,Nước giải khát – mặt hàng 006,Nước giải khát,chai,0,90,62000.0,50500.0,Hàng khô/khác
+D007,Bánh kẹo – mặt hàng 007,Bánh kẹo,gói,0,365,78000.0,58700.0,Hàng khô/khác
+D008,Đồ hộp – mặt hàng 008,Đồ hộp,hộp,0,180,75000.0,64800.0,Hàng khô/khác
+D009,Chăm sóc cá nhân – mặt hàng 009,Chăm sóc cá nhân,chai,0,180,12000.0,9000.0,Hàng khô/khác
+D010,Hóa phẩm gia dụng – mặt hàng 010,Hóa phẩm gia dụng,chai,0,90,74000.0,59000.0,Hàng khô/khác
+D011,Đông lạnh – mặt hàng 011,Đông lạnh,gói,0,540,137000.0,107600.0,Hàng khô/khác
+D012,Đồ uống có cồn – mặt hàng 012,Đồ uống có cồn,lon,0,180,36000.0,29600.0,Hàng khô/khác
+D013,"Gạo, bột – mặt hàng 013","Gạo, bột",kg,0,540,71000.0,56900.0,Hàng khô/khác
+D014,"Mì, miến, phở khô – mặt hàng 014","Mì, miến, phở khô",gói,0,180,88000.0,76000.0,Hàng khô/khác
+D015,Dầu ăn – mặt hàng 015,Dầu ăn,chai,0,365,83000.0,62800.0,Hàng khô/khác
+D016,Gia vị – mặt hàng 016,Gia vị,chai,0,180,98000.0,85400.0,Hàng khô/khác
+D017,Sữa và chế phẩm – mặt hàng 017,Sữa và chế phẩm,hộp,0,180,82000.0,70800.0,Hàng khô/khác
+D018,Nước giải khát – mặt hàng 018,Nước giải khát,chai,0,180,10000.0,8700.0,Hàng khô/khác
+D019,Bánh kẹo – mặt hàng 019,Bánh kẹo,gói,0,180,53000.0,43300.0,Hàng khô/khác
+D020,Đồ hộp – mặt hàng 020,Đồ hộp,hộp,0,180,40000.0,31500.0,Hàng khô/khác
+D021,Chăm sóc cá nhân – mặt hàng 021,Chăm sóc cá nhân,chai,0,540,114000.0,94400.0,Hàng khô/khác
+D022,Hóa phẩm gia dụng – mặt hàng 022,Hóa phẩm gia dụng,chai,0,180,41000.0,35700.0,Hàng khô/khác
+D023,Đông lạnh – mặt hàng 023,Đông lạnh,gói,0,90,153000.0,121000.0,Hàng khô/khác
+D024,Đồ uống có cồn – mặt hàng 024,Đồ uống có cồn,lon,0,540,79000.0,65100.0,Hàng khô/khác
+D025,"Gạo, bột – mặt hàng 025","Gạo, bột",kg,0,365,40000.0,33200.0,Hàng khô/khác
+D026,"Mì, miến, phở khô – mặt hàng 026","Mì, miến, phở khô",gói,0,90,143000.0,108800.0,Hàng khô/khác
+D027,Dầu ăn – mặt hàng 027,Dầu ăn,chai,0,90,58000.0,44000.0,Hàng khô/khác
+D028,Gia vị – mặt hàng 028,Gia vị,chai,0,365,81000.0,61500.0,Hàng khô/khác
+D029,Sữa và chế phẩm – mặt hàng 029,Sữa và chế phẩm,hộp,0,365,159000.0,132900.0,Hàng khô/khác
+D030,Nước giải khát – mặt hàng 030,Nước giải khát,chai,0,90,23000.0,19800.0,Hàng khô/khác
+D031,Bánh kẹo – mặt hàng 031,Bánh kẹo,gói,0,365,53000.0,43900.0,Hàng khô/khác
+D032,Đồ hộp – mặt hàng 032,Đồ hộp,hộp,0,540,107000.0,89500.0,Hàng khô/khác
+D033,Chăm sóc cá nhân – mặt hàng 033,Chăm sóc cá nhân,chai,0,90,81000.0,66700.0,Hàng khô/khác
+D034,Hóa phẩm gia dụng – mặt hàng 034,Hóa phẩm gia dụng,chai,0,540,163000.0,135400.0,Hàng khô/khác
+D035,Đông lạnh – mặt hàng 035,Đông lạnh,gói,0,90,15000.0,11600.0,Hàng khô/khác
+D036,Đồ uống có cồn – mặt hàng 036,Đồ uống có cồn,lon,0,90,153000.0,122000.0,Hàng khô/khác
+D037,"Gạo, bột – mặt hàng 037","Gạo, bột",kg,0,90,126000.0,98400.0,Hàng khô/khác
+D038,"Mì, miến, phở khô – mặt hàng 038","Mì, miến, phở khô",gói,0,365,12000.0,9200.0,Hàng khô/khác
+D039,Dầu ăn – mặt hàng 039,Dầu ăn,chai,0,90,170000.0,148900.0,Hàng khô/khác
+D040,Gia vị – mặt hàng 040,Gia vị,chai,0,540,163000.0,143100.0,Hàng khô/khác
+D041,Sữa và chế phẩm – mặt hàng 041,Sữa và chế phẩm,hộp,0,540,156000.0,122000.0,Hàng khô/khác
+D042,Nước giải khát – mặt hàng 042,Nước giải khát,chai,0,365,139000.0,115100.0,Hàng khô/khác
+D043,Bánh kẹo – mặt hàng 043,Bánh kẹo,gói,0,540,154000.0,119500.0,Hàng khô/khác
+D044,Đồ hộp – mặt hàng 044,Đồ hộp,hộp,0,365,127000.0,102400.0,Hàng khô/khác
+D045,Chăm sóc cá nhân – mặt hàng 045,Chăm sóc cá nhân,chai,0,180,77000.0,63600.0,Hàng khô/khác
+D046,Hóa phẩm gia dụng – mặt hàng 046,Hóa phẩm gia dụng,chai,0,90,93000.0,75900.0,Hàng khô/khác
+D047,Đông lạnh – mặt hàng 047,Đông lạnh,gói,0,540,61000.0,46200.0,Hàng khô/khác
+D048,Đồ uống có cồn – mặt hàng 048,Đồ uống có cồn,lon,0,540,56000.0,43000.0,Hàng khô/khác
+D049,"Gạo, bột – mặt hàng 049","Gạo, bột",kg,0,180,60000.0,49500.0,Hàng khô/khác
+D050,"Mì, miến, phở khô – mặt hàng 050","Mì, miến, phở khô",gói,0,540,34000.0,27600.0,Hàng khô/khác
+D051,Dầu ăn – mặt hàng 051,Dầu ăn,chai,0,540,38000.0,30800.0,Hàng khô/khác
+D052,Gia vị – mặt hàng 052,Gia vị,chai,0,90,88000.0,71200.0,Hàng khô/khác
+D053,Sữa và chế phẩm – mặt hàng 053,Sữa và chế phẩm,hộp,0,365,122000.0,101600.0,Hàng khô/khác
+D054,Nước giải khát – mặt hàng 054,Nước giải khát,chai,0,540,92000.0,71200.0,Hàng khô/khác
+D055,Bánh kẹo – mặt hàng 055,Bánh kẹo,gói,0,365,110000.0,85500.0,Hàng khô/khác
+D056,Đồ hộp – mặt hàng 056,Đồ hộp,hộp,0,365,142000.0,115800.0,Hàng khô/khác
+D057,Chăm sóc cá nhân – mặt hàng 057,Chăm sóc cá nhân,chai,0,365,98000.0,81400.0,Hàng khô/khác
+D058,Hóa phẩm gia dụng – mặt hàng 058,Hóa phẩm gia dụng,chai,0,365,93000.0,73300.0,Hàng khô/khác
+D059,Đông lạnh – mặt hàng 059,Đông lạnh,gói,0,90,15000.0,12900.0,Hàng khô/khác
+D060,Đồ uống có cồn – mặt hàng 060,Đồ uống có cồn,lon,0,180,146000.0,113600.0,Hàng khô/khác
+D061,"Gạo, bột – mặt hàng 061","Gạo, bột",kg,0,540,135000.0,110700.0,Hàng khô/khác
+D062,"Mì, miến, phở khô – mặt hàng 062","Mì, miến, phở khô",gói,0,365,64000.0,51900.0,Hàng khô/khác
+D063,Dầu ăn – mặt hàng 063,Dầu ăn,chai,0,180,171000.0,146700.0,Hàng khô/khác
+D064,Gia vị – mặt hàng 064,Gia vị,chai,0,365,78000.0,64000.0,Hàng khô/khác
+D065,Sữa và chế phẩm – mặt hàng 065,Sữa và chế phẩm,hộp,0,180,36000.0,29500.0,Hàng khô/khác
+D066,Nước giải khát – mặt hàng 066,Nước giải khát,chai,0,180,17000.0,14000.0,Hàng khô/khác
+D067,Bánh kẹo – mặt hàng 067,Bánh kẹo,gói,0,90,129000.0,104800.0,Hàng khô/khác
+D068,Đồ hộp – mặt hàng 068,Đồ hộp,hộp,0,365,73000.0,63600.0,Hàng khô/khác
+D069,Chăm sóc cá nhân – mặt hàng 069,Chăm sóc cá nhân,chai,0,540,123000.0,102700.0,Hàng khô/khác
+D070,Hóa phẩm gia dụng – mặt hàng 070,Hóa phẩm gia dụng,chai,0,180,167000.0,135700.0,Hàng khô/khác
+D071,Đông lạnh – mặt hàng 071,Đông lạnh,gói,0,180,164000.0,128900.0,Hàng khô/khác
+D072,Đồ uống có cồn – mặt hàng 072,Đồ uống có cồn,lon,0,540,124000.0,97900.0,Hàng khô/khác
+D073,"Gạo, bột – mặt hàng 073","Gạo, bột",kg,0,365,36000.0,28300.0,Hàng khô/khác
+D074,"Mì, miến, phở khô – mặt hàng 074","Mì, miến, phở khô",gói,0,540,145000.0,122100.0,Hàng khô/khác
+D075,Dầu ăn – mặt hàng 075,Dầu ăn,chai,0,365,72000.0,55200.0,Hàng khô/khác
+D076,Gia vị – mặt hàng 076,Gia vị,chai,0,90,46000.0,38300.0,Hàng khô/khác
+D077,Sữa và chế phẩm – mặt hàng 077,Sữa và chế phẩm,hộp,0,90,16000.0,13000.0,Hàng khô/khác
+D078,Nước giải khát – mặt hàng 078,Nước giải khát,chai,0,90,137000.0,106100.0,Hàng khô/khác
+D079,Bánh kẹo – mặt hàng 079,Bánh kẹo,gói,0,365,53000.0,45100.0,Hàng khô/khác
+D080,Đồ hộp – mặt hàng 080,Đồ hộp,hộp,0,540,53000.0,45900.0,Hàng khô/khác
+D081,Chăm sóc cá nhân – mặt hàng 081,Chăm sóc cá nhân,chai,0,90,14000.0,11400.0,Hàng khô/khác
+D082,Hóa phẩm gia dụng – mặt hàng 082,Hóa phẩm gia dụng,chai,0,90,142000.0,117700.0,Hàng khô/khác
+D083,Đông lạnh – mặt hàng 083,Đông lạnh,gói,0,180,169000.0,141700.0,Hàng khô/khác
+D084,Đồ uống có cồn – mặt hàng 084,Đồ uống có cồn,lon,0,180,62000.0,54100.0,Hàng khô/khác
+D085,"Gạo, bột – mặt hàng 085","Gạo, bột",kg,0,180,36000.0,31500.0,Hàng khô/khác
+D086,"Mì, miến, phở khô – mặt hàng 086","Mì, miến, phở khô",gói,0,540,124000.0,104100.0,Hàng khô/khác
+D087,Dầu ăn – mặt hàng 087,Dầu ăn,chai,0,540,97000.0,81600.0,Hàng khô/khác
+D088,Gia vị – mặt hàng 088,Gia vị,chai,0,540,70000.0,55000.0,Hàng khô/khác
+D089,Sữa và chế phẩm – mặt hàng 089,Sữa và chế phẩm,hộp,0,365,122000.0,92200.0,Hàng khô/khác
+D090,Nước giải khát – mặt hàng 090,Nước giải khát,chai,0,90,93000.0,80900.0,Hàng khô/khác
+D091,Bánh kẹo – mặt hàng 091,Bánh kẹo,gói,0,180,20000.0,16500.0,Hàng khô/khác
+D092,Đồ hộp – mặt hàng 092,Đồ hộp,hộp,0,365,9000.0,7400.0,Hàng khô/khác
+D093,Chăm sóc cá nhân – mặt hàng 093,Chăm sóc cá nhân,chai,0,180,56000.0,45600.0,Hàng khô/khác
+D094,Hóa phẩm gia dụng – mặt hàng 094,Hóa phẩm gia dụng,chai,0,180,84000.0,72000.0,Hàng khô/khác
+D095,Đông lạnh – mặt hàng 095,Đông lạnh,gói,0,180,175000.0,141600.0,Hàng khô/khác
+D096,Đồ uống có cồn – mặt hàng 096,Đồ uống có cồn,lon,0,180,37000.0,29800.0,Hàng khô/khác
+D097,"Gạo, bột – mặt hàng 097","Gạo, bột",kg,0,180,79000.0,68300.0,Hàng khô/khác
+D098,"Mì, miến, phở khô – mặt hàng 098","Mì, miến, phở khô",gói,0,90,44000.0,36200.0,Hàng khô/khác
+D099,Dầu ăn – mặt hàng 099,Dầu ăn,chai,0,365,36000.0,29600.0,Hàng khô/khác
+D100,Gia vị – mặt hàng 100,Gia vị,chai,0,365,84000.0,69100.0,Hàng khô/khác
+D101,Sữa và chế phẩm – mặt hàng 101,Sữa và chế phẩm,hộp,0,365,21000.0,15900.0,Hàng khô/khác
+D102,Nước giải khát – mặt hàng 102,Nước giải khát,chai,0,90,22000.0,17900.0,Hàng khô/khác
+D103,Bánh kẹo – mặt hàng 103,Bánh kẹo,gói,0,180,88000.0,75600.0,Hàng khô/khác
+D104,Đồ hộp – mặt hàng 104,Đồ hộp,hộp,0,540,170000.0,143900.0,Hàng khô/khác
+D105,Chăm sóc cá nhân – mặt hàng 105,Chăm sóc cá nhân,chai,0,90,48000.0,41700.0,Hàng khô/khác
+D106,Hóa phẩm gia dụng – mặt hàng 106,Hóa phẩm gia dụng,chai,0,540,91000.0,73200.0,Hàng khô/khác
+D107,Đông lạnh – mặt hàng 107,Đông lạnh,gói,0,540,173000.0,138000.0,Hàng khô/khác
+D108,Đồ uống có cồn – mặt hàng 108,Đồ uống có cồn,lon,0,180,18000.0,15700.0,Hàng khô/khác
+D109,"Gạo, bột – mặt hàng 109","Gạo, bột",kg,0,365,8000.0,6900.0,Hàng khô/khác
+D110,"Mì, miến, phở khô – mặt hàng 110","Mì, miến, phở khô",gói,0,180,10000.0,8100.0,Hàng khô/khác
+D111,Dầu ăn – mặt hàng 111,Dầu ăn,chai,0,365,65000.0,56000.0,Hàng khô/khác
+D112,Gia vị – mặt hàng 112,Gia vị,chai,0,540,111000.0,87000.0,Hàng khô/khác
+D113,Sữa và chế phẩm – mặt hàng 113,Sữa và chế phẩm,hộp,0,540,71000.0,58500.0,Hàng khô/khác
+D114,Nước giải khát – mặt hàng 114,Nước giải khát,chai,0,540,48000.0,41400.0,Hàng khô/khác
+D115,Bánh kẹo – mặt hàng 115,Bánh kẹo,gói,0,90,29000.0,22300.0,Hàng khô/khác
+D116,Đồ hộp – mặt hàng 116,Đồ hộp,hộp,0,365,76000.0,58700.0,Hàng khô/khác
+D117,Chăm sóc cá nhân – mặt hàng 117,Chăm sóc cá nhân,chai,0,90,127000.0,100300.0,Hàng khô/khác
+D118,Hóa phẩm gia dụng – mặt hàng 118,Hóa phẩm gia dụng,chai,0,365,51000.0,40100.0,Hàng khô/khác
+D119,Đông lạnh – mặt hàng 119,Đông lạnh,gói,0,540,79000.0,60600.0,Hàng khô/khác
+D120,Đồ uống có cồn – mặt hàng 120,Đồ uống có cồn,lon,0,90,123000.0,102600.0,Hàng khô/khác
+D121,"Gạo, bột – mặt hàng 121","Gạo, bột",kg,0,540,129000.0,103300.0,Hàng khô/khác
+D122,"Mì, miến, phở khô – mặt hàng 122","Mì, miến, phở khô",gói,0,180,140000.0,113300.0,Hàng khô/khác
+D123,Dầu ăn – mặt hàng 123,Dầu ăn,chai,0,180,94000.0,76600.0,Hàng khô/khác
+D124,Gia vị – mặt hàng 124,Gia vị,chai,0,365,79000.0,64400.0,Hàng khô/khác
+D125,Sữa và chế phẩm – mặt hàng 125,Sữa và chế phẩm,hộp,0,365,36000.0,30900.0,Hàng khô/khác
+D126,Nước giải khát – mặt hàng 126,Nước giải khát,chai,0,90,91000.0,76200.0,Hàng khô/khác
+D127,Bánh kẹo – mặt hàng 127,Bánh kẹo,gói,0,90,143000.0,123300.0,Hàng khô/khác
+D128,Đồ hộp – mặt hàng 128,Đồ hộp,hộp,0,90,21000.0,16500.0,Hàng khô/khác
+D129,Chăm sóc cá nhân – mặt hàng 129,Chăm sóc cá nhân,chai,0,365,49000.0,37900.0,Hàng khô/khác
+D130,Hóa phẩm gia dụng – mặt hàng 130,Hóa phẩm gia dụng,chai,0,540,14000.0,10900.0,Hàng khô/khác
+D131,Đông lạnh – mặt hàng 131,Đông lạnh,gói,0,180,113000.0,97200.0,Hàng khô/khác
+D132,Đồ uống có cồn – mặt hàng 132,Đồ uống có cồn,lon,0,90,26000.0,20700.0,Hàng khô/khác
+D133,"Gạo, bột – mặt hàng 133","Gạo, bột",kg,0,180,136000.0,105600.0,Hàng khô/khác
+D134,"Mì, miến, phở khô – mặt hàng 134","Mì, miến, phở khô",gói,0,540,174000.0,139400.0,Hàng khô/khác
+D135,Dầu ăn – mặt hàng 135,Dầu ăn,chai,0,540,15000.0,12000.0,Hàng khô/khác
+D136,Gia vị – mặt hàng 136,Gia vị,chai,0,540,10000.0,8500.0,Hàng khô/khác
+D137,Sữa và chế phẩm – mặt hàng 137,Sữa và chế phẩm,hộp,0,540,100000.0,75000.0,Hàng khô/khác
+D138,Nước giải khát – mặt hàng 138,Nước giải khát,chai,0,90,28000.0,22700.0,Hàng khô/khác
+D139,Bánh kẹo – mặt hàng 139,Bánh kẹo,gói,0,90,17000.0,13400.0,Hàng khô/khác
+D140,Đồ hộp – mặt hàng 140,Đồ hộp,hộp,0,180,24000.0,19900.0,Hàng khô/khác
+D141,Chăm sóc cá nhân – mặt hàng 141,Chăm sóc cá nhân,chai,0,365,23000.0,17900.0,Hàng khô/khác
+D142,Hóa phẩm gia dụng – mặt hàng 142,Hóa phẩm gia dụng,chai,0,540,84000.0,72100.0,Hàng khô/khác
+D143,Đông lạnh – mặt hàng 143,Đông lạnh,gói,0,90,77000.0,58200.0,Hàng khô/khác
+D144,Đồ uống có cồn – mặt hàng 144,Đồ uống có cồn,lon,0,90,155000.0,124000.0,Hàng khô/khác
+D145,"Gạo, bột – mặt hàng 145","Gạo, bột",kg,0,180,45000.0,34400.0,Hàng khô/khác
+D146,"Mì, miến, phở khô – mặt hàng 146","Mì, miến, phở khô",gói,0,90,60000.0,52100.0,Hàng khô/khác
+D147,Dầu ăn – mặt hàng 147,Dầu ăn,chai,0,180,76000.0,60900.0,Hàng khô/khác
+D148,Gia vị – mặt hàng 148,Gia vị,chai,0,365,177000.0,153700.0,Hàng khô/khác
+D149,Sữa và chế phẩm – mặt hàng 149,Sữa và chế phẩm,hộp,0,365,126000.0,100600.0,Hàng khô/khác
+D150,Nước giải khát – mặt hàng 150,Nước giải khát,chai,0,180,152000.0,115800.0,Hàng khô/khác
+D151,Bánh kẹo – mặt hàng 151,Bánh kẹo,gói,0,540,70000.0,52800.0,Hàng khô/khác
+D152,Đồ hộp – mặt hàng 152,Đồ hộp,hộp,0,90,111000.0,97200.0,Hàng khô/khác
+D153,Chăm sóc cá nhân – mặt hàng 153,Chăm sóc cá nhân,chai,0,90,170000.0,142600.0,Hàng khô/khác
+D154,Hóa phẩm gia dụng – mặt hàng 154,Hóa phẩm gia dụng,chai,0,180,42000.0,33500.0,Hàng khô/khác
+D155,Đông lạnh – mặt hàng 155,Đông lạnh,gói,0,180,138000.0,104600.0,Hàng khô/khác
+D156,Đồ uống có cồn – mặt hàng 156,Đồ uống có cồn,lon,0,540,49000.0,38200.0,Hàng khô/khác
+D157,"Gạo, bột – mặt hàng 157","Gạo, bột",kg,0,180,161000.0,132700.0,Hàng khô/khác
+D158,"Mì, miến, phở khô – mặt hàng 158","Mì, miến, phở khô",gói,0,90,29000.0,24700.0,Hàng khô/khác
+D159,Dầu ăn – mặt hàng 159,Dầu ăn,chai,0,540,170000.0,135600.0,Hàng khô/khác
+D160,Gia vị – mặt hàng 160,Gia vị,chai,0,180,104000.0,82800.0,Hàng khô/khác
+D161,Sữa và chế phẩm – mặt hàng 161,Sữa và chế phẩm,hộp,0,90,134000.0,101000.0,Hàng khô/khác
+D162,Nước giải khát – mặt hàng 162,Nước giải khát,chai,0,540,33000.0,28300.0,Hàng khô/khác
+D163,Bánh kẹo – mặt hàng 163,Bánh kẹo,gói,0,365,166000.0,136600.0,Hàng khô/khác
+D164,Đồ hộp – mặt hàng 164,Đồ hộp,hộp,0,365,114000.0,94500.0,Hàng khô/khác
+D165,Chăm sóc cá nhân – mặt hàng 165,Chăm sóc cá nhân,chai,0,540,165000.0,145100.0,Hàng khô/khác
+D166,Hóa phẩm gia dụng – mặt hàng 166,Hóa phẩm gia dụng,chai,0,180,80000.0,62600.0,Hàng khô/khác
+D167,Đông lạnh – mặt hàng 167,Đông lạnh,gói,0,90,88000.0,74600.0,Hàng khô/khác
+D168,Đồ uống có cồn – mặt hàng 168,Đồ uống có cồn,lon,0,180,11000.0,8800.0,Hàng khô/khác
+D169,"Gạo, bột – mặt hàng 169","Gạo, bột",kg,0,90,86000.0,65700.0,Hàng khô/khác
+D170,"Mì, miến, phở khô – mặt hàng 170","Mì, miến, phở khô",gói,0,540,68000.0,59500.0,Hàng khô/khác
+D171,Dầu ăn – mặt hàng 171,Dầu ăn,chai,0,180,33000.0,27600.0,Hàng khô/khác
+D172,Gia vị – mặt hàng 172,Gia vị,chai,0,540,93000.0,75400.0,Hàng khô/khác
+D173,Sữa và chế phẩm – mặt hàng 173,Sữa và chế phẩm,hộp,0,90,20000.0,15700.0,Hàng khô/khác
+D174,Nước giải khát – mặt hàng 174,Nước giải khát,chai,0,365,81000.0,64600.0,Hàng khô/khác
+D175,Bánh kẹo – mặt hàng 175,Bánh kẹo,gói,0,540,165000.0,137200.0,Hàng khô/khác
+D176,Đồ hộp – mặt hàng 176,Đồ hộp,hộp,0,180,156000.0,134600.0,Hàng khô/khác
+D177,Chăm sóc cá nhân – mặt hàng 177,Chăm sóc cá nhân,chai,0,90,28000.0,23200.0,Hàng khô/khác
+D178,Hóa phẩm gia dụng – mặt hàng 178,Hóa phẩm gia dụng,chai,0,365,76000.0,62300.0,Hàng khô/khác
+D179,Đông lạnh – mặt hàng 179,Đông lạnh,gói,0,540,105000.0,80600.0,Hàng khô/khác
+D180,Đồ uống có cồn – mặt hàng 180,Đồ uống có cồn,lon,0,90,68000.0,57300.0,Hàng khô/khác
+D181,"Gạo, bột – mặt hàng 181","Gạo, bột",kg,0,540,21000.0,17300.0,Hàng khô/khác
+D182,"Mì, miến, phở khô – mặt hàng 182","Mì, miến, phở khô",gói,0,540,17000.0,13800.0,Hàng khô/khác
+D183,Dầu ăn – mặt hàng 183,Dầu ăn,chai,0,90,10000.0,8000.0,Hàng khô/khác
+D184,Gia vị – mặt hàng 184,Gia vị,chai,0,365,72000.0,61000.0,Hàng khô/khác
+D185,Sữa và chế phẩm – mặt hàng 185,Sữa và chế phẩm,hộp,0,540,83000.0,64200.0,Hàng khô/khác
+D186,Nước giải khát – mặt hàng 186,Nước giải khát,chai,0,90,50000.0,42300.0,Hàng khô/khác
+D187,Bánh kẹo – mặt hàng 187,Bánh kẹo,gói,0,540,81000.0,65900.0,Hàng khô/khác
+D188,Đồ hộp – mặt hàng 188,Đồ hộp,hộp,0,90,155000.0,134200.0,Hàng khô/khác
+D189,Chăm sóc cá nhân – mặt hàng 189,Chăm sóc cá nhân,chai,0,365,132000.0,115400.0,Hàng khô/khác
+D190,Hóa phẩm gia dụng – mặt hàng 190,Hóa phẩm gia dụng,chai,0,180,149000.0,117600.0,Hàng khô/khác
+D191,Đông lạnh – mặt hàng 191,Đông lạnh,gói,0,90,30000.0,25100.0,Hàng khô/khác
+D192,Đồ uống có cồn – mặt hàng 192,Đồ uống có cồn,lon,0,180,121000.0,101400.0,Hàng khô/khác
+D193,"Gạo, bột – mặt hàng 193","Gạo, bột",kg,0,540,131000.0,111900.0,Hàng khô/khác
+D194,"Mì, miến, phở khô – mặt hàng 194","Mì, miến, phở khô",gói,0,90,172000.0,150300.0,Hàng khô/khác
+D195,Dầu ăn – mặt hàng 195,Dầu ăn,chai,0,540,94000.0,71400.0,Hàng khô/khác
+D196,Gia vị – mặt hàng 196,Gia vị,chai,0,365,11000.0,9400.0,Hàng khô/khác
+D197,Sữa và chế phẩm – mặt hàng 197,Sữa và chế phẩm,hộp,0,540,71000.0,54500.0,Hàng khô/khác
+D198,Nước giải khát – mặt hàng 198,Nước giải khát,chai,0,540,80000.0,69000.0,Hàng khô/khác
+D199,Bánh kẹo – mặt hàng 199,Bánh kẹo,gói,0,180,108000.0,94500.0,Hàng khô/khác
+D200,Đồ hộp – mặt hàng 200,Đồ hộp,hộp,0,540,97000.0,74700.0,Hàng khô/khác
+D201,Chăm sóc cá nhân – mặt hàng 201,Chăm sóc cá nhân,chai,0,540,135000.0,112600.0,Hàng khô/khác
+D202,Hóa phẩm gia dụng – mặt hàng 202,Hóa phẩm gia dụng,chai,0,365,140000.0,108600.0,Hàng khô/khác
+D203,Đông lạnh – mặt hàng 203,Đông lạnh,gói,0,540,86000.0,74500.0,Hàng khô/khác
+D204,Đồ uống có cồn – mặt hàng 204,Đồ uống có cồn,lon,0,180,69000.0,55100.0,Hàng khô/khác
+D205,"Gạo, bột – mặt hàng 205","Gạo, bột",kg,0,365,166000.0,134100.0,Hàng khô/khác
+D206,"Mì, miến, phở khô – mặt hàng 206","Mì, miến, phở khô",gói,0,180,39000.0,30200.0,Hàng khô/khác
+D207,Dầu ăn – mặt hàng 207,Dầu ăn,chai,0,180,48000.0,39100.0,Hàng khô/khác
+D208,Gia vị – mặt hàng 208,Gia vị,chai,0,180,114000.0,94300.0,Hàng khô/khác
+D209,Sữa và chế phẩm – mặt hàng 209,Sữa và chế phẩm,hộp,0,180,168000.0,126400.0,Hàng khô/khác
+D210,Nước giải khát – mặt hàng 210,Nước giải khát,chai,0,365,160000.0,129900.0,Hàng khô/khác
+D211,Bánh kẹo – mặt hàng 211,Bánh kẹo,gói,0,540,95000.0,83200.0,Hàng khô/khác
+D212,Đồ hộp – mặt hàng 212,Đồ hộp,hộp,0,540,150000.0,127500.0,Hàng khô/khác
+D213,Chăm sóc cá nhân – mặt hàng 213,Chăm sóc cá nhân,chai,0,180,160000.0,126200.0,Hàng khô/khác
+D214,Hóa phẩm gia dụng – mặt hàng 214,Hóa phẩm gia dụng,chai,0,180,137000.0,115000.0,Hàng khô/khác
+D215,Đông lạnh – mặt hàng 215,Đông lạnh,gói,0,365,163000.0,138400.0,Hàng khô/khác
+D216,Đồ uống có cồn – mặt hàng 216,Đồ uống có cồn,lon,0,365,55000.0,42000.0,Hàng khô/khác
+D217,"Gạo, bột – mặt hàng 217","Gạo, bột",kg,0,90,173000.0,139400.0,Hàng khô/khác
+D218,"Mì, miến, phở khô – mặt hàng 218","Mì, miến, phở khô",gói,0,540,175000.0,143100.0,Hàng khô/khác
+D219,Dầu ăn – mặt hàng 219,Dầu ăn,chai,0,365,76000.0,62300.0,Hàng khô/khác
+D220,Gia vị – mặt hàng 220,Gia vị,chai,0,180,173000.0,148900.0,Hàng khô/khác
+D221,Sữa và chế phẩm – mặt hàng 221,Sữa và chế phẩm,hộp,0,365,40000.0,35000.0,Hàng khô/khác
+D222,Nước giải khát – mặt hàng 222,Nước giải khát,chai,0,540,116000.0,92300.0,Hàng khô/khác
+D223,Bánh kẹo – mặt hàng 223,Bánh kẹo,gói,0,365,71000.0,58900.0,Hàng khô/khác
+D224,Đồ hộp – mặt hàng 224,Đồ hộp,hộp,0,365,162000.0,142300.0,Hàng khô/khác
+D225,Chăm sóc cá nhân – mặt hàng 225,Chăm sóc cá nhân,chai,0,180,37000.0,28300.0,Hàng khô/khác
+D226,Hóa phẩm gia dụng – mặt hàng 226,Hóa phẩm gia dụng,chai,0,365,157000.0,124600.0,Hàng khô/khác
+D227,Đông lạnh – mặt hàng 227,Đông lạnh,gói,0,90,114000.0,96300.0,Hàng khô/khác
+D228,Đồ uống có cồn – mặt hàng 228,Đồ uống có cồn,lon,0,365,115000.0,98900.0,Hàng khô/khác
+D229,"Gạo, bột – mặt hàng 229","Gạo, bột",kg,0,540,144000.0,112500.0,Hàng khô/khác
+D230,"Mì, miến, phở khô – mặt hàng 230","Mì, miến, phở khô",gói,0,365,79000.0,63800.0,Hàng khô/khác
+D231,Dầu ăn – mặt hàng 231,Dầu ăn,chai,0,180,135000.0,112600.0,Hàng khô/khác
+D232,Gia vị – mặt hàng 232,Gia vị,chai,0,365,97000.0,80700.0,Hàng khô/khác
+D233,Sữa và chế phẩm – mặt hàng 233,Sữa và chế phẩm,hộp,0,540,98000.0,79200.0,Hàng khô/khác
+D234,Nước giải khát – mặt hàng 234,Nước giải khát,chai,0,180,120000.0,104900.0,Hàng khô/khác
+D235,Bánh kẹo – mặt hàng 235,Bánh kẹo,gói,0,540,61000.0,47600.0,Hàng khô/khác
+D236,Đồ hộp – mặt hàng 236,Đồ hộp,hộp,0,180,103000.0,81800.0,Hàng khô/khác
+D237,Chăm sóc cá nhân – mặt hàng 237,Chăm sóc cá nhân,chai,0,90,157000.0,136500.0,Hàng khô/khác
+D238,Hóa phẩm gia dụng – mặt hàng 238,Hóa phẩm gia dụng,chai,0,90,36000.0,31300.0,Hàng khô/khác
+D239,Đông lạnh – mặt hàng 239,Đông lạnh,gói,0,365,96000.0,72200.0,Hàng khô/khác
+D240,Đồ uống có cồn – mặt hàng 240,Đồ uống có cồn,lon,0,90,113000.0,96200.0,Hàng khô/khác
+D241,"Gạo, bột – mặt hàng 241","Gạo, bột",kg,0,365,98000.0,84500.0,Hàng khô/khác
+D242,"Mì, miến, phở khô – mặt hàng 242","Mì, miến, phở khô",gói,0,90,58000.0,45900.0,Hàng khô/khác
+D243,Dầu ăn – mặt hàng 243,Dầu ăn,chai,0,90,119000.0,103900.0,Hàng khô/khác
+D244,Gia vị – mặt hàng 244,Gia vị,chai,0,90,70000.0,55200.0,Hàng khô/khác
+D245,Sữa và chế phẩm – mặt hàng 245,Sữa và chế phẩm,hộp,0,90,29000.0,23300.0,Hàng khô/khác
+D246,Nước giải khát – mặt hàng 246,Nước giải khát,chai,0,540,107000.0,92100.0,Hàng khô/khác
+D247,Bánh kẹo – mặt hàng 247,Bánh kẹo,gói,0,365,150000.0,125700.0,Hàng khô/khác
+D248,Đồ hộp – mặt hàng 248,Đồ hộp,hộp,0,365,12000.0,9500.0,Hàng khô/khác
+D249,Chăm sóc cá nhân – mặt hàng 249,Chăm sóc cá nhân,chai,0,180,47000.0,40800.0,Hàng khô/khác
+D250,Hóa phẩm gia dụng – mặt hàng 250,Hóa phẩm gia dụng,chai,0,365,176000.0,154100.0,Hàng khô/khác
+D251,Đông lạnh – mặt hàng 251,Đông lạnh,gói,0,365,11000.0,8800.0,Hàng khô/khác
+D252,Đồ uống có cồn – mặt hàng 252,Đồ uống có cồn,lon,0,90,63000.0,53300.0,Hàng khô/khác
+D253,"Gạo, bột – mặt hàng 253","Gạo, bột",kg,0,540,32000.0,27400.0,Hàng khô/khác
+D254,"Mì, miến, phở khô – mặt hàng 254","Mì, miến, phở khô",gói,0,365,127000.0,104800.0,Hàng khô/khác
+D255,Dầu ăn – mặt hàng 255,Dầu ăn,chai,0,540,81000.0,62900.0,Hàng khô/khác
+D256,Gia vị – mặt hàng 256,Gia vị,chai,0,90,19000.0,14600.0,Hàng khô/khác
+D257,Sữa và chế phẩm – mặt hàng 257,Sữa và chế phẩm,hộp,0,90,42000.0,31900.0,Hàng khô/khác
+D258,Nước giải khát – mặt hàng 258,Nước giải khát,chai,0,365,22000.0,17900.0,Hàng khô/khác
+D259,Bánh kẹo – mặt hàng 259,Bánh kẹo,gói,0,180,16000.0,13300.0,Hàng khô/khác
+D260,Đồ hộp – mặt hàng 260,Đồ hộp,hộp,0,365,27000.0,20600.0,Hàng khô/khác
+D261,Chăm sóc cá nhân – mặt hàng 261,Chăm sóc cá nhân,chai,0,365,24000.0,20200.0,Hàng khô/khác
+D262,Hóa phẩm gia dụng – mặt hàng 262,Hóa phẩm gia dụng,chai,0,90,148000.0,126900.0,Hàng khô/khác
+D263,Đông lạnh – mặt hàng 263,Đông lạnh,gói,0,180,96000.0,75900.0,Hàng khô/khác
+D264,Đồ uống có cồn – mặt hàng 264,Đồ uống có cồn,lon,0,180,9000.0,7100.0,Hàng khô/khác
+D265,"Gạo, bột – mặt hàng 265","Gạo, bột",kg,0,365,60000.0,48300.0,Hàng khô/khác
+D266,"Mì, miến, phở khô – mặt hàng 266","Mì, miến, phở khô",gói,0,540,162000.0,124500.0,Hàng khô/khác
+D267,Dầu ăn – mặt hàng 267,Dầu ăn,chai,0,540,64000.0,55100.0,Hàng khô/khác
+D268,Gia vị – mặt hàng 268,Gia vị,chai,0,180,30000.0,25200.0,Hàng khô/khác
+D269,Sữa và chế phẩm – mặt hàng 269,Sữa và chế phẩm,hộp,0,365,56000.0,47300.0,Hàng khô/khác
+D270,Nước giải khát – mặt hàng 270,Nước giải khát,chai,0,180,134000.0,109000.0,Hàng khô/khác
+D271,Bánh kẹo – mặt hàng 271,Bánh kẹo,gói,0,365,115000.0,101100.0,Hàng khô/khác
+D272,Đồ hộp – mặt hàng 272,Đồ hộp,hộp,0,180,150000.0,128300.0,Hàng khô/khác
+D273,Chăm sóc cá nhân – mặt hàng 273,Chăm sóc cá nhân,chai,0,90,90000.0,71100.0,Hàng khô/khác
+D274,Hóa phẩm gia dụng – mặt hàng 274,Hóa phẩm gia dụng,chai,0,540,78000.0,64800.0,Hàng khô/khác
+D275,Đông lạnh – mặt hàng 275,Đông lạnh,gói,0,365,43000.0,37700.0,Hàng khô/khác
+D276,Đồ uống có cồn – mặt hàng 276,Đồ uống có cồn,lon,0,180,142000.0,120500.0,Hàng khô/khác
+D277,"Gạo, bột – mặt hàng 277","Gạo, bột",kg,0,180,18000.0,15200.0,Hàng khô/khác
+D278,"Mì, miến, phở khô – mặt hàng 278","Mì, miến, phở khô",gói,0,365,147000.0,117500.0,Hàng khô/khác
+D279,Dầu ăn – mặt hàng 279,Dầu ăn,chai,0,90,173000.0,141600.0,Hàng khô/khác
+D280,Gia vị – mặt hàng 280,Gia vị,chai,0,365,125000.0,94500.0,Hàng khô/khác
+D281,Sữa và chế phẩm – mặt hàng 281,Sữa và chế phẩm,hộp,0,90,20000.0,15400.0,Hàng khô/khác
+D282,Nước giải khát – mặt hàng 282,Nước giải khát,chai,0,540,39000.0,32300.0,Hàng khô/khác
+D283,Bánh kẹo – mặt hàng 283,Bánh kẹo,gói,0,540,61000.0,52700.0,Hàng khô/khác
+D284,Đồ hộp – mặt hàng 284,Đồ hộp,hộp,0,365,80000.0,66300.0,Hàng khô/khác
+D285,Chăm sóc cá nhân – mặt hàng 285,Chăm sóc cá nhân,chai,0,540,113000.0,90400.0,Hàng khô/khác
+D286,Hóa phẩm gia dụng – mặt hàng 286,Hóa phẩm gia dụng,chai,0,365,127000.0,103700.0,Hàng khô/khác
+D287,Đông lạnh – mặt hàng 287,Đông lạnh,gói,0,90,178000.0,145000.0,Hàng khô/khác
+D288,Đồ uống có cồn – mặt hàng 288,Đồ uống có cồn,lon,0,180,25000.0,20300.0,Hàng khô/khác
+D289,"Gạo, bột – mặt hàng 289","Gạo, bột",kg,0,365,64000.0,53600.0,Hàng khô/khác
+D290,"Mì, miến, phở khô – mặt hàng 290","Mì, miến, phở khô",gói,0,540,55000.0,46100.0,Hàng khô/khác
+D291,Dầu ăn – mặt hàng 291,Dầu ăn,chai,0,180,141000.0,122000.0,Hàng khô/khác
+D292,Gia vị – mặt hàng 292,Gia vị,chai,0,365,101000.0,77900.0,Hàng khô/khác
+D293,Sữa và chế phẩm – mặt hàng 293,Sữa và chế phẩm,hộp,0,540,174000.0,139600.0,Hàng khô/khác
+D294,Nước giải khát – mặt hàng 294,Nước giải khát,chai,0,90,32000.0,27800.0,Hàng khô/khác
+D295,Bánh kẹo – mặt hàng 295,Bánh kẹo,gói,0,90,8000.0,6500.0,Hàng khô/khác
+D296,Đồ hộp – mặt hàng 296,Đồ hộp,hộp,0,90,28000.0,21200.0,Hàng khô/khác
+D297,Chăm sóc cá nhân – mặt hàng 297,Chăm sóc cá nhân,chai,0,540,85000.0,64500.0,Hàng khô/khác
+D298,Hóa phẩm gia dụng – mặt hàng 298,Hóa phẩm gia dụng,chai,0,365,105000.0,81300.0,Hàng khô/khác
+D299,Đông lạnh – mặt hàng 299,Đông lạnh,gói,0,365,15000.0,12700.0,Hàng khô/khác
+D300,Đồ uống có cồn – mặt hàng 300,Đồ uống có cồn,lon,0,365,139000.0,105200.0,Hàng khô/khác
+D301,"Gạo, bột – mặt hàng 301","Gạo, bột",kg,0,180,65000.0,54100.0,Hàng khô/khác
+D302,"Mì, miến, phở khô – mặt hàng 302","Mì, miến, phở khô",gói,0,90,96000.0,84000.0,Hàng khô/khác
+D303,Dầu ăn – mặt hàng 303,Dầu ăn,chai,0,180,66000.0,49600.0,Hàng khô/khác
+D304,Gia vị – mặt hàng 304,Gia vị,chai,0,365,168000.0,146400.0,Hàng khô/khác
+D305,Sữa và chế phẩm – mặt hàng 305,Sữa và chế phẩm,hộp,0,540,13000.0,11200.0,Hàng khô/khác
+D306,Nước giải khát – mặt hàng 306,Nước giải khát,chai,0,180,32000.0,25500.0,Hàng khô/khác
+D307,Bánh kẹo – mặt hàng 307,Bánh kẹo,gói,0,90,71000.0,61700.0,Hàng khô/khác
+D308,Đồ hộp – mặt hàng 308,Đồ hộp,hộp,0,365,59000.0,49600.0,Hàng khô/khác
+D309,Chăm sóc cá nhân – mặt hàng 309,Chăm sóc cá nhân,chai,0,90,167000.0,134400.0,Hàng khô/khác
+D310,Hóa phẩm gia dụng – mặt hàng 310,Hóa phẩm gia dụng,chai,0,365,88000.0,70300.0,Hàng khô/khác
+D311,Đông lạnh – mặt hàng 311,Đông lạnh,gói,0,90,12000.0,9600.0,Hàng khô/khác
+D312,Đồ uống có cồn – mặt hàng 312,Đồ uống có cồn,lon,0,365,165000.0,130600.0,Hàng khô/khác
+D313,"Gạo, bột – mặt hàng 313","Gạo, bột",kg,0,540,127000.0,107600.0,Hàng khô/khác
+D314,"Mì, miến, phở khô – mặt hàng 314","Mì, miến, phở khô",gói,0,540,70000.0,57200.0,Hàng khô/khác
+D315,Dầu ăn – mặt hàng 315,Dầu ăn,chai,0,180,136000.0,115500.0,Hàng khô/khác
+D316,Gia vị – mặt hàng 316,Gia vị,chai,0,180,75000.0,56400.0,Hàng khô/khác
+D317,Sữa và chế phẩm – mặt hàng 317,Sữa và chế phẩm,hộp,0,90,96000.0,75900.0,Hàng khô/khác
+D318,Nước giải khát – mặt hàng 318,Nước giải khát,chai,0,180,66000.0,57600.0,Hàng khô/khác
+D319,Bánh kẹo – mặt hàng 319,Bánh kẹo,gói,0,90,37000.0,30100.0,Hàng khô/khác
+D320,Đồ hộp – mặt hàng 320,Đồ hộp,hộp,0,90,174000.0,146600.0,Hàng khô/khác
+D321,Chăm sóc cá nhân – mặt hàng 321,Chăm sóc cá nhân,chai,0,180,98000.0,76600.0,Hàng khô/khác
+D322,Hóa phẩm gia dụng – mặt hàng 322,Hóa phẩm gia dụng,chai,0,540,139000.0,108700.0,Hàng khô/khác
+D323,Đông lạnh – mặt hàng 323,Đông lạnh,gói,0,180,20000.0,16400.0,Hàng khô/khác
+D324,Đồ uống có cồn – mặt hàng 324,Đồ uống có cồn,lon,0,90,137000.0,111500.0,Hàng khô/khác
+D325,"Gạo, bột – mặt hàng 325","Gạo, bột",kg,0,540,166000.0,128000.0,Hàng khô/khác
+D326,"Mì, miến, phở khô – mặt hàng 326","Mì, miến, phở khô",gói,0,90,31000.0,25600.0,Hàng khô/khác
+D327,Dầu ăn – mặt hàng 327,Dầu ăn,chai,0,90,113000.0,91300.0,Hàng khô/khác
+D328,Gia vị – mặt hàng 328,Gia vị,chai,0,90,81000.0,68100.0,Hàng khô/khác
+D329,Sữa và chế phẩm – mặt hàng 329,Sữa và chế phẩm,hộp,0,365,175000.0,135000.0,Hàng khô/khác
+D330,Nước giải khát – mặt hàng 330,Nước giải khát,chai,0,180,71000.0,56900.0,Hàng khô/khác
+D331,Bánh kẹo – mặt hàng 331,Bánh kẹo,gói,0,365,12000.0,9100.0,Hàng khô/khác
+D332,Đồ hộp – mặt hàng 332,Đồ hộp,hộp,0,540,97000.0,83000.0,Hàng khô/khác
+D333,Chăm sóc cá nhân – mặt hàng 333,Chăm sóc cá nhân,chai,0,365,109000.0,89200.0,Hàng khô/khác
+D334,Hóa phẩm gia dụng – mặt hàng 334,Hóa phẩm gia dụng,chai,0,365,85000.0,67000.0,Hàng khô/khác
+D335,Đông lạnh – mặt hàng 335,Đông lạnh,gói,0,180,128000.0,99900.0,Hàng khô/khác
+D336,Đồ uống có cồn – mặt hàng 336,Đồ uống có cồn,lon,0,180,77000.0,64600.0,Hàng khô/khác
+D337,"Gạo, bột – mặt hàng 337","Gạo, bột",kg,0,365,45000.0,34300.0,Hàng khô/khác
+D338,"Mì, miến, phở khô – mặt hàng 338","Mì, miến, phở khô",gói,0,365,67000.0,52400.0,Hàng khô/khác
+D339,Dầu ăn – mặt hàng 339,Dầu ăn,chai,0,365,176000.0,147200.0,Hàng khô/khác
+D340,Gia vị – mặt hàng 340,Gia vị,chai,0,540,103000.0,80900.0,Hàng khô/khác
+D341,Sữa và chế phẩm – mặt hàng 341,Sữa và chế phẩm,hộp,0,180,16000.0,13400.0,Hàng khô/khác
+D342,Nước giải khát – mặt hàng 342,Nước giải khát,chai,0,90,55000.0,41800.0,Hàng khô/khác
+D343,Bánh kẹo – mặt hàng 343,Bánh kẹo,gói,0,90,84000.0,63600.0,Hàng khô/khác
+D344,Đồ hộp – mặt hàng 344,Đồ hộp,hộp,0,365,137000.0,109200.0,Hàng khô/khác
+D345,Chăm sóc cá nhân – mặt hàng 345,Chăm sóc cá nhân,chai,0,365,89000.0,73800.0,Hàng khô/khác
+D346,Hóa phẩm gia dụng – mặt hàng 346,Hóa phẩm gia dụng,chai,0,365,93000.0,72000.0,Hàng khô/khác
+D347,Đông lạnh – mặt hàng 347,Đông lạnh,gói,0,365,156000.0,132500.0,Hàng khô/khác
+D348,Đồ uống có cồn – mặt hàng 348,Đồ uống có cồn,lon,0,540,84000.0,63800.0,Hàng khô/khác
+D349,"Gạo, bột – mặt hàng 349","Gạo, bột",kg,0,180,72000.0,62900.0,Hàng khô/khác
+D350,"Mì, miến, phở khô – mặt hàng 350","Mì, miến, phở khô",gói,0,540,57000.0,48800.0,Hàng khô/khác
+D351,Dầu ăn – mặt hàng 351,Dầu ăn,chai,0,540,143000.0,111200.0,Hàng khô/khác
+D352,Gia vị – mặt hàng 352,Gia vị,chai,0,90,12000.0,10200.0,Hàng khô/khác
+D353,Sữa và chế phẩm – mặt hàng 353,Sữa và chế phẩm,hộp,0,540,155000.0,117300.0,Hàng khô/khác
+D354,Nước giải khát – mặt hàng 354,Nước giải khát,chai,0,365,123000.0,95300.0,Hàng khô/khác
+D355,Bánh kẹo – mặt hàng 355,Bánh kẹo,gói,0,90,177000.0,133300.0,Hàng khô/khác
+D356,Đồ hộp – mặt hàng 356,Đồ hộp,hộp,0,90,120000.0,101800.0,Hàng khô/khác
+D357,Chăm sóc cá nhân – mặt hàng 357,Chăm sóc cá nhân,chai,0,90,43000.0,34900.0,Hàng khô/khác
+D358,Hóa phẩm gia dụng – mặt hàng 358,Hóa phẩm gia dụng,chai,0,180,178000.0,143400.0,Hàng khô/khác
+D359,Đông lạnh – mặt hàng 359,Đông lạnh,gói,0,90,56000.0,48500.0,Hàng khô/khác
+D360,Đồ uống có cồn – mặt hàng 360,Đồ uống có cồn,lon,0,180,80000.0,67400.0,Hàng khô/khác

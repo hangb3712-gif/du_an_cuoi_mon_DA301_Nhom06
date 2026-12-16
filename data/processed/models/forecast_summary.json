@@ -1,0 +1,264 @@
+{
+  "generated_at": "2026-12-17T02:09:46",
+  "selected_model": "LightGBM (Đa biến ngoại sinh + Chính sách đặt hàng tối ưu)",
+  "split": {
+    "train_start": "2024-01-01",
+    "train_end": "2025-09-05",
+    "train_rows": 1044560,
+    "val_start": "2025-09-06",
+    "val_end": "2025-11-05",
+    "val_rows": 122000,
+    "test_start": "2025-11-06",
+    "test_end": "2025-12-31",
+    "test_rows": 112000,
+    "test_weeks": 8
+  },
+  "model_comparison": [
+    {
+      "model_code": "current_rule",
+      "model_name": "Quy tắc đặt hàng hiện tại (Received)",
+      "wape": 0.23458,
+      "bias": 0.13573,
+      "wape_reduction_vs_current": 0.0
+    },
+    {
+      "model_code": "baseline_ma7",
+      "model_name": "Baseline TB trượt 7 ngày (MA7)",
+      "wape": 0.21511,
+      "bias": -0.00578,
+      "wape_reduction_vs_current": 0.083
+    },
+    {
+      "model_code": "seasonal_dow",
+      "model_name": "Chuỗi thời gian theo thứ (Seasonal DOW)",
+      "wape": 0.21149,
+      "bias": -0.01519,
+      "wape_reduction_vs_current": 0.0984
+    },
+    {
+      "model_code": "lgbm_raw",
+      "model_name": "LightGBM (Đa biến ngoại sinh)",
+      "wape": 0.18273,
+      "bias": 0.0397,
+      "wape_reduction_vs_current": 0.2211
+    },
+    {
+      "model_code": "lgbm_uncensored",
+      "model_name": "LightGBM + Hiệu chỉnh cầu bị chặn",
+      "wape": 0.20188,
+      "bias": 0.07333,
+      "wape_reduction_vs_current": 0.1394
+    }
+  ],
+  "by_category": [
+    {
+      "category": "Cá và hải sản",
+      "wape_current": 0.21028,
+      "wape_seasonal_dow": 0.21477,
+      "wape_lgbm": 0.17885,
+      "wape_lgbm_uncensored": 0.2224,
+      "bias_lgbm": 0.06631,
+      "wape_reduction_pct": 0.1495
+    },
+    {
+      "category": "Rau củ",
+      "wape_current": 0.25512,
+      "wape_seasonal_dow": 0.23388,
+      "wape_lgbm": 0.21116,
+      "wape_lgbm_uncensored": 0.21778,
+      "bias_lgbm": 0.01851,
+      "wape_reduction_pct": 0.1723
+    },
+    {
+      "category": "Rau lá",
+      "wape_current": 0.2046,
+      "wape_seasonal_dow": 0.17189,
+      "wape_lgbm": 0.13998,
+      "wape_lgbm_uncensored": 0.15736,
+      "bias_lgbm": 0.04761,
+      "wape_reduction_pct": 0.3158
+    },
+    {
+      "category": "Thịt gà",
+      "wape_current": 0.22249,
+      "wape_seasonal_dow": 0.21659,
+      "wape_lgbm": 0.18395,
+      "wape_lgbm_uncensored": 0.22872,
+      "bias_lgbm": 0.07185,
+      "wape_reduction_pct": 0.1732
+    },
+    {
+      "category": "Thịt heo",
+      "wape_current": 0.22989,
+      "wape_seasonal_dow": 0.19702,
+      "wape_lgbm": 0.1701,
+      "wape_lgbm_uncensored": 0.20351,
+      "bias_lgbm": 0.05221,
+      "wape_reduction_pct": 0.2601
+    },
+    {
+      "category": "Trái cây",
+      "wape_current": 0.2638,
+      "wape_seasonal_dow": 0.25256,
+      "wape_lgbm": 0.22003,
+      "wape_lgbm_uncensored": 0.23026,
+      "bias_lgbm": 0.02974,
+      "wape_reduction_pct": 0.1659
+    },
+    {
+      "category": "Trứng",
+      "wape_current": 0.2759,
+      "wape_seasonal_dow": 0.23682,
+      "wape_lgbm": 0.21638,
+      "wape_lgbm_uncensored": 0.22324,
+      "bias_lgbm": 0.01381,
+      "wape_reduction_pct": 0.2157
+    }
+  ],
+  "by_segment": [
+    {
+      "segment": "Ngày thường (T2–T6)",
+      "rows": 80000,
+      "wape_current": 0.27766,
+      "wape_lgbm": 0.21519,
+      "bias_lgbm": 0.04012,
+      "wape_reduction_pct": 0.225
+    },
+    {
+      "segment": "Cuối tuần (T7–CN)",
+      "rows": 32000,
+      "wape_current": 0.14448,
+      "wape_lgbm": 0.11482,
+      "bias_lgbm": 0.03883,
+      "wape_reduction_pct": 0.2053
+    },
+    {
+      "segment": "Cửa hàng cũ",
+      "rows": 104880,
+      "wape_current": 0.21837,
+      "wape_lgbm": 0.17793,
+      "bias_lgbm": 0.0387,
+      "wape_reduction_pct": 0.1852
+    },
+    {
+      "segment": "Cửa hàng mới (2025)",
+      "rows": 7120,
+      "wape_current": 0.79426,
+      "wape_lgbm": 0.34839,
+      "bias_lgbm": 0.07426,
+      "wape_reduction_pct": 0.5614
+    },
+    {
+      "segment": "Ngày mưa lớn (≥15mm)",
+      "rows": 14000,
+      "wape_current": 0.24436,
+      "wape_lgbm": 0.18094,
+      "bias_lgbm": 0.03666,
+      "wape_reduction_pct": 0.2595
+    },
+    {
+      "segment": "Ngày có khuyến mãi",
+      "rows": 2450,
+      "wape_current": 0.09549,
+      "wape_lgbm": 0.08335,
+      "bias_lgbm": 0.01015,
+      "wape_reduction_pct": 0.1271
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "ma_28",
+      "importance": 3140
+    },
+    {
+      "feature": "sku_id",
+      "importance": 3007
+    },
+    {
+      "feature": "store_id",
+      "importance": 2651
+    },
+    {
+      "feature": "ma_7",
+      "importance": 2461
+    },
+    {
+      "feature": "dow_ma8",
+      "importance": 1841
+    },
+    {
+      "feature": "std_7",
+      "importance": 1542
+    },
+    {
+      "feature": "dow",
+      "importance": 1508
+    },
+    {
+      "feature": "so_rate_14",
+      "importance": 1242
+    },
+    {
+      "feature": "dow_ma4",
+      "importance": 1077
+    },
+    {
+      "feature": "month",
+      "importance": 883
+    },
+    {
+      "feature": "day_of_month",
+      "importance": 864
+    },
+    {
+      "feature": "lag_1",
+      "importance": 855
+    },
+    {
+      "feature": "lag_28",
+      "importance": 774
+    },
+    {
+      "feature": "store_age_days",
+      "importance": 723
+    },
+    {
+      "feature": "temp_max_c",
+      "importance": 668
+    }
+  ],
+  "order_policy": {
+    "formula": "Lượng đặt = max(0, round(Dự báo LightGBM × 1.04) − Tồn đầu ngày khả dụng [nếu hạn dùng > 1 ngày])",
+    "safety_multiplier": 1.04,
+    "note": "Hệ số 1.04 được chọn trên tập Validation để cân bằng chi phí hủy và tỷ lệ hết hàng. Dự báo tốt hơn không tự giảm hủy nếu giữ nguyên quy tắc đặt cũ."
+  },
+  "simulation_8w": {
+    "actual_current": {
+      "order_qty": 1191812,
+      "waste_qty": 143182,
+      "waste_value": 3970526800.0,
+      "waste_rate_qty": 0.12014,
+      "stockout_rate": 0.36692
+    },
+    "lgbm_policy": {
+      "order_qty": 959878,
+      "waste_qty": 86676,
+      "waste_value": 2447979612.0,
+      "waste_rate_qty": 0.0903,
+      "waste_rate_val": 0.09847,
+      "stockout_rate": 0.55534
+    },
+    "sensitivity_error_plus_20pct": {
+      "order_qty": 969870,
+      "waste_qty": 101994,
+      "waste_value": 2892584542.0,
+      "waste_rate_qty": 0.10516,
+      "waste_rate_val": 0.11503,
+      "stockout_rate": 0.55239
+    },
+    "waste_value_saved_8w": 1522547188.0,
+    "waste_value_saved_pct": 0.3835,
+    "estimated_annual_savings_50_stores": 9923745065.0,
+    "estimated_annual_savings_sens20": 7025873646.0
+  }
+}

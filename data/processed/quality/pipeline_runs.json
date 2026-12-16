@@ -1,0 +1,18 @@
+[
+ {
+  "task": "load_raw",
+  "status": "ok",
+  "records": 2621170,
+  "seconds": 1.61,
+  "run_at": "2026-12-17T01:45:59",
+  "errors": ""
+ },
+ {
+  "task": "clean_and_integrate",
+  "status": "ok",
+  "records": 1292560,
+  "seconds": 44.66,
+  "run_at": "2026-12-17T01:45:59",
+  "errors": ""
+ }
+]

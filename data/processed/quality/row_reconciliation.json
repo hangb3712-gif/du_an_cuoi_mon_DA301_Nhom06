@@ -1,0 +1,11 @@
+{
+ "daily_sales_raw": 1294945,
+ "removed_full_duplicates": 2582,
+ "removed_conflicting_key_duplicates": 3,
+ "sales_after_dedup": 1292360,
+ "sales_rows_imputed_from_inventory": 200,
+ "fact_rows": 1292560,
+ "daily_inventory_raw": 1292560,
+ "check": true,
+ "total_raw_rows_all_files": 2621170
+}

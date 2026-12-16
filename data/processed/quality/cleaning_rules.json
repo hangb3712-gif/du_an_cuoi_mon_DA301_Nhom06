@@ -1,0 +1,226 @@
+[
+ {
+  "table": "stores",
+  "rule_id": "ST1",
+  "issue": "district không khớp quận trong tên cửa hàng / sai định dạng (Q.7, 'quận 8 ')",
+  "example": "[{'store_id': 'BHX004', 'district': 'Q.7'}, {'store_id': 'BHX010', 'district': 'quận 8 '}]",
+  "action": "Gán district theo quận ghi trong store_name (nguồn nhất quán hơn)",
+  "rows_affected": 2
+ },
+ {
+  "table": "products",
+  "rule_id": "PR1",
+  "issue": "Giá vốn >= giá niêm yết hoặc <= 0",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện dòng nào",
+  "rows_affected": 0
+ },
+ {
+  "table": "promotions",
+  "rule_id": "PM1",
+  "issue": "Khuyến mãi có ngày kết thúc < bắt đầu / SKU ngoài phạm vi / mức giảm <= 0",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện dòng nào",
+  "rows_affected": 0
+ },
+ {
+  "table": "weather",
+  "rule_id": "WE1",
+  "issue": "rain_mm bị trống",
+  "example": "['2024-02-08', '2024-07-25', '2024-09-09', '2025-02-13', '2025-04-04', '2025-04-14', '2025-04-18', '2025-08-23', '2025-09-26', '2025-11-11', '2025-12-07']",
+  "action": "Điền bằng trung vị lượng mưa của cùng tháng (2 năm); gắn cờ rain_imputed=1, loại khỏi kiểm định thời tiết nhạy cảm",
+  "rows_affected": 11
+ },
+ {
+  "table": "weather",
+  "rule_id": "WE2",
+  "issue": "Nhiệt độ/độ ẩm/lượng mưa ngoài miền hợp lệ",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện",
+  "rows_affected": 0
+ },
+ {
+  "table": "deliveries",
+  "rule_id": "DL1",
+  "issue": "actual_arrival định dạng dd/mm/yyyy HH:MM (ứng dụng phiên bản cũ) lẫn với yyyy-mm-dd HH:MM",
+  "example": "['01/01/2024 05:46', '01/01/2024 05:37', '01/01/2024 07:29']",
+  "action": "Chuẩn hóa về datetime ISO bằng 2 mẫu định dạng tường minh",
+  "rows_affected": 6397
+ },
+ {
+  "table": "deliveries",
+  "rule_id": "DL2",
+  "issue": "actual_arrival bị trống (tài xế không xác nhận)",
+  "example": "['GH000077', 'GH000208', 'GH000401']",
+  "action": "Giữ chuyến, late_min = NaN, cờ arrival_missing=1; loại khỏi thống kê phút trễ (không suy diễn)",
+  "rows_affected": 324
+ },
+ {
+  "table": "deliveries",
+  "rule_id": "DL3",
+  "issue": "Giờ đến thực tế sớm hơn kế hoạch (phút trễ âm)",
+  "example": "0",
+  "action": "Giữ nguyên (đến sớm là hợp lệ) – không phát hiện dòng",
+  "rows_affected": 0
+ },
+ {
+  "table": "deliveries",
+  "rule_id": "DL4",
+  "issue": "Ngày của actual_arrival khác ngày giao",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện dòng",
+  "rows_affected": 0
+ },
+ {
+  "table": "deliveries",
+  "rule_id": "DL5",
+  "issue": "Trễ > 6 giờ (ngoại lai)",
+  "example": "[{'delivery_id': 'GH007396', 'late_min': 374.0}, {'delivery_id': 'GH008342', 'late_min': 457.0}, {'delivery_id': 'GH011002', 'late_min': 405.0}]",
+  "action": "Giữ nguyên nhưng gắn cờ late_outlier=1 (có thể là xác nhận muộn trên ứng dụng)",
+  "rows_affected": 50
+ },
+ {
+  "table": "deliveries",
+  "rule_id": "DL6",
+  "issue": "dc_id của chuyến khác dc_id của cửa hàng",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện dòng",
+  "rows_affected": 0
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA1",
+  "issue": "sku_id viết thường (f001)",
+  "example": "['f039', 'f021', 'f020']",
+  "action": "Chuẩn hóa: strip + upper + 3 chữ số",
+  "rows_affected": 335
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA2",
+  "issue": "Dòng trùng lặp hoàn toàn",
+  "example": "2582",
+  "action": "Xóa bản sao, giữ 1 dòng",
+  "rows_affected": 2582
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA3",
+  "issue": "Trùng khóa (ngày, cửa hàng, SKU) nhưng giá trị khác nhau (1 dòng revenue=0)",
+  "example": "[{'date': '2024-01-24', 'store_id': 'BHX003', 'sku_id': 'F029', 'units_sold': '5.0', 'revenue': '240000.0'}, {'date': '2024-01-24', 'store_id': 'BHX003', 'sku_id': 'F029', 'units_sold': '5.0', 'revenue': '0.0'}, {'date': '2025-06-16', 'store_id': 'BHX030', 'sku_id': 'F026', 'units_sold': '5.0', 'revenue': '200000.0'}, {'date': '2025-06-16', 'store_id': 'BHX030', 'sku_id': 'F026', 'units_sold': '5.0', 'revenue': '0.0'}]",
+  "action": "Giữ dòng khớp công thức cân đối tồn kho và có doanh thu > 0",
+  "rows_affected": 3
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA4",
+  "issue": "unit_price = 0 (và revenue = 0) trong khi có bán",
+  "example": "[{'date': '2024-01-02', 'store_id': 'BHX003', 'sku_id': 'F021', 'units_sold': '8.0'}, {'date': '2024-01-02', 'store_id': 'BHX042', 'sku_id': 'F020', 'units_sold': '5.0'}, {'date': '2024-01-03', 'store_id': 'BHX037', 'sku_id': 'F031', 'units_sold': '1.0'}]",
+  "action": "Gán unit_price = list_price × (1 − discount_pct) theo promo_id; revenue = units_sold × unit_price; cờ price_imputed=1",
+  "rows_affected": 532
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA5",
+  "issue": "revenue ≠ units_sold × unit_price",
+  "example": "0",
+  "action": "Kiểm tra sau sửa – 0 dòng",
+  "rows_affected": 0
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA6",
+  "issue": "units_sold = 0 (có nhập hàng, không bán được)",
+  "example": "6036",
+  "action": "Giữ nguyên: khớp công thức cân đối tồn kho → là ngày bán 0 thật (chủ yếu ức gà, cá diêu hồng)",
+  "rows_affected": 6036
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA7",
+  "issue": "promo_id không khớp SKU hoặc ngoài thời gian khuyến mãi",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện",
+  "rows_affected": 0
+ },
+ {
+  "table": "daily_inventory",
+  "rule_id": "IN1",
+  "issue": "store_id sai định dạng (bhx-001)",
+  "example": "['bhx-001', 'bhx-001', 'bhx-001']",
+  "action": "Chuẩn hóa: upper, bỏ '-', 3 chữ số",
+  "rows_affected": 12964
+ },
+ {
+  "table": "daily_inventory",
+  "rule_id": "IN2",
+  "issue": "Trùng khóa",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện",
+  "rows_affected": 0
+ },
+ {
+  "table": "daily_inventory",
+  "rule_id": "IN3",
+  "issue": "waste_qty âm; kiểm tra cho thấy waste_raw = −(waste_thật + 1) trên 100% dòng âm",
+  "example": "[{'date': '2024-01-01', 'store_id': 'BHX023', 'sku_id': 'F028', 'waste_qty': '-1.0'}, {'date': '2024-01-06', 'store_id': 'BHX029', 'sku_id': 'F035', 'waste_qty': '-1.0'}, {'date': '2024-01-07', 'store_id': 'BHX018', 'sku_id': 'F034', 'waste_qty': '-1.0'}]",
+  "action": "Tính lại waste = opening + received − units_sold − closing (công thức cân đối); cờ waste_fixed=1",
+  "rows_affected": 673
+ },
+ {
+  "table": "daily_sales",
+  "rule_id": "SA8",
+  "issue": "Thiếu dữ liệu bán dù có tồn kho (cửa hàng – ngày mất dữ liệu)",
+  "example": "5 cửa hàng-ngày, vd [{'date': '2024-08-05', 'store_id': 'BHX017'}, {'date': '2024-08-06', 'store_id': 'BHX017'}, {'date': '2024-08-07', 'store_id': 'BHX017'}]",
+  "action": "Suy ra units_sold = opening + received − waste − closing (bảo toàn tồn kho, chính xác tuyệt đối với hàng 1 ngày); giá theo bảng giá/khuyến mãi; cờ sales_imputed=1",
+  "rows_affected": 200
+ },
+ {
+  "table": "daily_inventory",
+  "rule_id": "IN4",
+  "issue": "Kiểm tra cân đối: tồn đầu + nhập − bán − hủy = tồn cuối",
+  "example": "Trước sửa: 673 dòng lệch",
+  "action": "Sau sửa: 0 dòng lệch",
+  "rows_affected": 673
+ },
+ {
+  "table": "daily_inventory",
+  "rule_id": "IN5",
+  "issue": "Giá trị âm còn lại sau sửa",
+  "example": "0",
+  "action": "Kiểm tra – 0 dòng",
+  "rows_affected": 0
+ },
+ {
+  "table": "daily_inventory",
+  "rule_id": "IN6",
+  "issue": "Dòng trước ngày khai trương",
+  "example": "0",
+  "action": "Kiểm tra – không phát hiện",
+  "rows_affected": 0
+ },
+ {
+  "table": "daily_inventory",
+  "rule_id": "IN7",
+  "issue": "Ngày đóng cửa mùng 1–2 Tết không có dòng",
+  "example": "2024-02-10/11, 2025-01-29/30",
+  "action": "Hợp lệ – không nội suy (cửa hàng đóng cửa); lịch mã hóa cờ tet_closed",
+  "rows_affected": 0
+ },
+ {
+  "table": "fact_daily",
+  "rule_id": "FK1",
+  "issue": "Khóa ngoại store_id / sku_id không nối được sau chuẩn hóa",
+  "example": "0",
+  "action": "Kiểm tra – 0 dòng mồ côi",
+  "rows_affected": 0
+ },
+ {
+  "table": "fact_daily",
+  "rule_id": "FK2",
+  "issue": "Dòng bán hàng không có chuyến giao cùng ngày",
+  "example": "0",
+  "action": "Giữ, late_min = NaN",
+  "rows_affected": 0
+ }
+]
