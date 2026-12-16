@@ -83,10 +83,25 @@ class DataStore:
 
     def load(self):
         t0 = time.time()
-        self.fact = pd.read_parquet(DATA_DIR / "fact_daily.parquet")
+        fact_cols = [
+            "date", "store_id", "sku_id", "sku_name", "category", "cat_group", "district", "dc_id",
+            "opening_qty", "received_qty", "waste_qty", "closing_qty", "units_sold",
+            "unit_price", "revenue", "promo_id", "price_imputed", "sales_imputed", "waste_fixed",
+            "stockout", "waste_value", "received_value",
+            "new_store", "rain_season", "heavy_rain", "rain_imputed",
+            "late_min", "late_90", "arrival_missing", "dow",
+        ]
+        self.fact = pd.read_parquet(DATA_DIR / "fact_daily.parquet", columns=fact_cols)
         self.fact["date"] = pd.to_datetime(self.fact["date"])
-        self.fact["year_month"] = self.fact["date"].dt.strftime("%Y-%m")
+        self.fact["year_month"] = self.fact["date"].dt.strftime("%Y-%m").astype("category")
         self.fact["year"] = self.fact["date"].dt.year.astype("int16")
+        self.fact["dow"] = self.fact["dow"].astype("int8")
+        for fcol in ("unit_price", "late_min"):
+            if fcol in self.fact.columns:
+                self.fact[fcol] = self.fact[fcol].astype("float32")
+        for ccol in ("district", "dc_id"):
+            if ccol in self.fact.columns:
+                self.fact[ccol] = self.fact[ccol].astype("category")
 
         self.stores = pd.read_parquet(DATA_DIR / "stores.parquet")
         self.products = pd.read_parquet(DATA_DIR / "products.parquet")
