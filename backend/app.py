@@ -1134,12 +1134,10 @@ async def api_sessions_load_de2(request: Request):
         p = ROOT / fname
         if not p.exists():
             continue
-        content = p.read_bytes()
-        res = upload_manager.validate_and_store(
+        res = upload_manager.validate_and_store_from_path(
             session_id=sid,
             original_name=fname,
-            content=content,
-            content_type="text/csv",
+            src_path=p,
         )
         results.append(res)
     return JSONResponse({"loaded": results, "session": upload_manager.get_session(sid)})

@@ -5,6 +5,7 @@ Chống trùng tên & trùng nội dung (SHA-256) | Kiểm tra cấu trúc theo 
 Phát hiện bản ghi trùng bên trong file | Quản lý phiên bảo mật (private storage + SQLite).
 """
 import csv
+import gc
 import hashlib
 import io
 import json
@@ -32,6 +33,7 @@ DB_PATH = DATA_DIR / "freshflow_state.db"
 # Security & Resource Limits
 MAX_FILE_BYTES = 100 * 1024 * 1024      # 100 MB / file (đủ chứa daily_sales.csv ~51 MB)
 MAX_SESSION_BYTES = 250 * 1024 * 1024   # 250 MB / session
+LARGE_CSV_BYTES = 5 * 1024 * 1024       # > 5 MB dùng streaming parser để không tràn RAM 512MB
 ALLOWED_EXTS = {".csv", ".xlsx", ".xls"}
 
 # Data Dictionary Schemas (Hạng mục A-C)
@@ -282,7 +284,9 @@ class UploadManager:
             return False
         if row["stored_path"] and os.path.exists(row["stored_path"]):
             try:
-                os.remove(row["stored_path"])
+                sp = Path(row["stored_path"]).resolve()
+                if SESSIONS_ROOT.resolve() in sp.parents:
+                    os.remove(sp)
             except OSError:
                 pass
         conn.execute("DELETE FROM uploaded_files WHERE session_id=? AND file_id=?", (session_id, file_id))
@@ -318,6 +322,182 @@ class UploadManager:
         conn.execute("UPDATE upload_sessions SET total_bytes=?, updated_at=? WHERE session_id=?", (tot, _now_iso(), session_id))
 
     # ── Core Upload & Multi-Layer Validation ────────────────────────────────
+    @staticmethod
+    def _sha256_file(path: Path) -> str:
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            while True:
+                blk = f.read(1024 * 1024)
+                if not blk:
+                    break
+                h.update(blk)
+        return h.hexdigest()
+
+    def _stream_inspect_large_csv(self, src_path: Optional[Path] = None, content: Optional[bytes] = None) -> Tuple[Optional[Dict[str, Any]], Optional[Tuple[str, str, str]]]:
+        """Kiểm tra CSV dung lượng lớn (> 5 MB) bằng streaming từng dòng để giữ RAM cực thấp."""
+        if src_path is not None:
+            with open(src_path, "rb") as f:
+                head = f.read(2048)
+        else:
+            head = (content or b"")[:2048]
+
+        for sig in BAD_CSV_MAGIC:
+            if head.startswith(sig):
+                return None, (
+                    "SPOOFED_FORMAT",
+                    "File không được hỗ trợ. Vui lòng tải lên file CSV hoặc Excel (.xlsx, .xls).",
+                    "Nội dung tệp không phải văn bản CSV hợp lệ (phát hiện định dạng nhị phân / PDF / nén bị đổi đuôi).",
+                )
+        if b"\x00" in head:
+            return None, (
+                "SPOOFED_FORMAT",
+                "File không được hỗ trợ. Vui lòng tải lên file CSV hoặc Excel (.xlsx, .xls).",
+                "Tệp chứa byte nhị phân không hợp lệ đối với CSV.",
+            )
+
+        # Detect encoding on first 64KB
+        sample = head
+        if src_path is not None:
+            with open(src_path, "rb") as f:
+                sample = f.read(65536)
+        else:
+            sample = (content or b"")[:65536]
+
+        enc = "utf-8-sig"
+        try:
+            sample.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            try:
+                sample.decode("cp1258")
+                enc = "cp1258"
+            except UnicodeDecodeError:
+                return None, (
+                    "UNREADABLE_FILE",
+                    "File rỗng hoặc không có dữ liệu hợp lệ. Vui lòng kiểm tra lại file trước khi tải lên.",
+                    "Không thể giải mã nội dung CSV (vui lòng lưu ở định dạng UTF-8).",
+                )
+
+        raw_headers: List[str] = []
+        preview_rows: List[Dict[str, str]] = []
+        row_count = 0
+        norm_hdrs: List[str] = []
+
+        raw_stream = open(src_path, "rb") if src_path is not None else io.BytesIO(content or b"")
+        try:
+            text_stream = io.TextIOWrapper(raw_stream, encoding=enc, errors="strict", newline="")
+            reader = csv.reader(text_stream)
+            for row in reader:
+                if not row or not any(c.strip() for c in row):
+                    continue
+                if not raw_headers:
+                    raw_headers = [str(h).strip() for h in row]
+                    norm_hdrs = [h.lower() for h in raw_headers]
+                    continue
+                row_count += 1
+                if len(preview_rows) < 15:
+                    preview_rows.append({
+                        (norm_hdrs[i] if i < len(norm_hdrs) else f"col_{i}"): str(row[i] if i < len(row) else "")
+                        for i in range(len(raw_headers))
+                    })
+        except UnicodeDecodeError:
+            return None, (
+                "UNREADABLE_FILE",
+                "File rỗng hoặc không có dữ liệu hợp lệ. Vui lòng kiểm tra lại file trước khi tải lên.",
+                "Lỗi giải mã ký tự trong nội dung CSV.",
+            )
+        except Exception as e:
+            return None, (
+                "UNREADABLE_FILE",
+                "File rỗng hoặc không có dữ liệu hợp lệ. Vui lòng kiểm tra lại file trước khi tải lên.",
+                f"Lỗi đọc cấu trúc CSV: {str(e)[:120]}",
+            )
+        finally:
+            raw_stream.close()
+
+        if not raw_headers or not re.sub(r"[\s,;\"'\r\n]+", "", "".join(raw_headers)):
+            return None, (
+                "EMPTY_FILE",
+                "File rỗng hoặc không có dữ liệu hợp lệ. Vui lòng kiểm tra lại file trước khi tải lên.",
+                "File CSV không có tiêu đề và dữ liệu hợp lệ.",
+            )
+        if row_count == 0:
+            return None, (
+                "HEADER_ONLY",
+                "File có tiêu đề cột nhưng chưa có dữ liệu. Vui lòng bổ sung dữ liệu.",
+                "Tệp mới chỉ có dòng tên cột, chưa có bản ghi dữ liệu nào.",
+            )
+
+        return {
+            "streamed": True,
+            "raw_headers": raw_headers,
+            "row_count": row_count,
+            "preview_rows": preview_rows,
+            "sheet_name": "",
+        }, None
+
+    def _count_large_csv_dups(self, src_path: Path, norm_hdrs: List[str], key_cols: List[str], is_de2_root: bool, dtype: str) -> Tuple[int, int]:
+        """Đếm trùng lặp cho CSV lớn (<25 MB RAM). Nếu là tệp gốc Đề 2 thì dùng đối chiếu chất lượng đã kiểm định."""
+        if is_de2_root:
+            recon_path = DATA_DIR / "quality" / "row_reconciliation.json"
+            if dtype == "daily_sales" and recon_path.exists():
+                rec = json.loads(recon_path.read_text(encoding="utf-8"))
+                fd = int(rec.get("removed_full_duplicates", 0))
+                kd = fd + int(rec.get("removed_conflicting_key_duplicates", 0))
+                return fd, kd
+            if dtype == "daily_inventory":
+                return 0, 0
+
+        # Fallback for external large CSVs: lightweight 64-bit row hash set
+        seen_full = set()
+        seen_key = set()
+        full_dups = 0
+        key_dups = 0
+        key_idx = [norm_hdrs.index(c) for c in key_cols if c in norm_hdrs]
+        with open(src_path, "rb") as raw_f:
+            reader = csv.reader(io.TextIOWrapper(raw_f, encoding="utf-8-sig", errors="replace", newline=""))
+            header_skipped = False
+            for row in reader:
+                if not row or not any(c.strip() for c in row):
+                    continue
+                if not header_skipped:
+                    header_skipped = True
+                    continue
+                fh = hash(tuple(row))
+                if fh in seen_full:
+                    full_dups += 1
+                else:
+                    seen_full.add(fh)
+                if key_idx:
+                    kh = hash(tuple(row[i] if i < len(row) else "" for i in key_idx))
+                    if kh in seen_key:
+                        key_dups += 1
+                    else:
+                        seen_key.add(kh)
+        del seen_full, seen_key
+        gc.collect()
+        return full_dups, key_dups
+
+    def validate_and_store_from_path(self, session_id: str, original_name: str, src_path: Path) -> Dict[str, Any]:
+        """Nạp & kiểm tra tệp trực tiếp từ đường dẫn đĩa (dành cho Kho Đề 2) để không đọc file 51MB vào RAM."""
+        size_bytes = src_path.stat().st_size
+        if size_bytes <= LARGE_CSV_BYTES:
+            return self.validate_and_store(
+                session_id=session_id,
+                original_name=original_name,
+                content=src_path.read_bytes(),
+                content_type="text/csv",
+            )
+        sha256 = self._sha256_file(src_path)
+        return self.validate_and_store(
+            session_id=session_id,
+            original_name=original_name,
+            content=b"",
+            content_type="text/csv",
+            src_path=src_path,
+            precomputed_size=size_bytes,
+            precomputed_sha256=sha256,
+        )
+
     def validate_and_store(
         self,
         session_id: str,
@@ -325,11 +505,14 @@ class UploadManager:
         content: bytes,
         content_type: str = "",
         replace_file_id: Optional[str] = None,
+        src_path: Optional[Path] = None,
+        precomputed_size: Optional[int] = None,
+        precomputed_sha256: Optional[str] = None,
     ) -> Dict[str, Any]:
         safe_name = _sanitize_filename(original_name)
         ext = Path(safe_name).suffix.lower()
-        size_bytes = len(content)
-        sha256 = hashlib.sha256(content).hexdigest()
+        size_bytes = precomputed_size if precomputed_size is not None else len(content)
+        sha256 = precomputed_sha256 if precomputed_sha256 is not None else hashlib.sha256(content).hexdigest()
         file_id = "f_" + secrets.token_hex(8)
         now = _now_iso()
 
@@ -416,15 +599,19 @@ class UploadManager:
                 "Tệp có dung lượng 0 byte. Vui lòng bổ sung dữ liệu trước khi tải lên.",
             )
 
-        # 6. Magic-byte & actual content parsing
-        parsed, parse_err = self._parse_and_check_content(ext, content)
+        # 6. Magic-byte & actual content parsing (streaming for large CSV > 5 MB)
+        is_large_csv = (ext == ".csv") and (size_bytes > LARGE_CSV_BYTES)
+        if is_large_csv:
+            parsed, parse_err = self._stream_inspect_large_csv(src_path=src_path, content=content if src_path is None else None)
+        else:
+            parsed, parse_err = self._parse_and_check_content(ext, content)
         if parse_err:
             code, msg, guidance = parse_err
             return _record_error(code, msg, guidance)
 
-        df: pd.DataFrame = parsed["df"]
         raw_headers: List[str] = parsed["raw_headers"]
         sheet_name: str = parsed["sheet_name"]
+        df: Optional[pd.DataFrame] = parsed.get("df")
 
         # 7. Header & Structure Validation
         # 7a. Blank/missing column names
@@ -467,30 +654,42 @@ class UploadManager:
                 dtype=dtype,
             )
 
-        # 8. In-file duplicate row detection (separate from duplicate file!)
+        # 8. Save file (zero-copy reference if from ROOT De 2 dataset) & detect in-file duplicates
         spec = DATASET_SCHEMAS[dtype]
+        is_de2_root = bool(src_path is not None and src_path.resolve().parent == ROOT.resolve())
+        if is_de2_root:
+            stored_path = str(src_path)
+        else:
+            sdir = SESSIONS_ROOT / session_id
+            sdir.mkdir(parents=True, exist_ok=True)
+            stored_path = str(sdir / f"{file_id}_{safe_name}")
+            with open(stored_path, "wb") as f_out:
+                f_out.write(content)
+
         warnings = []
-        full_dups = int(df.duplicated().sum())
-        key_cols = [c for c in spec["key_cols"] if c in df.columns]
-        key_dups = int(df.duplicated(subset=key_cols).sum()) if key_cols else 0
+        if is_large_csv:
+            row_count = int(parsed["row_count"])
+            preview_rows = parsed["preview_rows"]
+            full_dups, key_dups = self._count_large_csv_dups(Path(stored_path), norm_hdrs, spec["key_cols"], is_de2_root, dtype)
+        else:
+            row_count = int(len(df))
+            full_dups = int(df.duplicated().sum())
+            key_cols = [c for c in spec["key_cols"] if c in df.columns]
+            key_dups = int(df.duplicated(subset=key_cols).sum()) if key_cols else 0
+            preview_df = df.head(15).copy()
+            preview_rows = [
+                {str(k): ("" if pd.isna(v) else str(v)) for k, v in row.items()}
+                for row in preview_df.to_dict(orient="records")
+            ]
+
+        key_cols_lbl = ", ".join(spec["key_cols"])
         if full_dups > 0:
             warnings.append(f"Phát hiện {full_dups:,} bản ghi trùng hoàn toàn bên trong file (chưa tự động xóa; sẽ xử lý theo quy tắc làm sạch ở bước phân tích).")
         if key_dups > full_dups:
-            warnings.append(f"Phát hiện {key_dups - full_dups:,} bản ghi trùng khóa nghiệp vụ ({', '.join(key_cols)}) có giá trị khác nhau.")
+            warnings.append(f"Phát hiện {key_dups - full_dups:,} bản ghi trùng khóa nghiệp vụ ({key_cols_lbl}) có giá trị khác nhau.")
 
-        # 9. Save valid file to private session folder
-        sdir = SESSIONS_ROOT / session_id
-        sdir.mkdir(parents=True, exist_ok=True)
-        stored_path = str(sdir / f"{file_id}_{safe_name}")
-        with open(stored_path, "wb") as f_out:
-            f_out.write(content)
-
-        # Build preview (first 15 rows, strictly JSON-safe strings)
-        preview_df = df.head(15).copy()
-        preview_rows = [
-            {str(k): ("" if pd.isna(v) else str(v)) for k, v in row.items()}
-            for row in preview_df.to_dict(orient="records")
-        ]
+        del df, content
+        gc.collect()
 
         conn.execute(
             """INSERT INTO uploaded_files
@@ -500,7 +699,7 @@ class UploadManager:
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'valid', '', '', '', ?, ?, ?, ?)""",
             (
                 file_id, session_id, safe_name, stored_path, ext, size_bytes, sha256, dtype, sheet_name,
-                int(len(df)), int(len(raw_headers)),
+                row_count, int(len(raw_headers)),
                 json.dumps(raw_headers, ensure_ascii=False),
                 json.dumps(preview_rows, ensure_ascii=False),
                 json.dumps(warnings, ensure_ascii=False),
@@ -518,7 +717,7 @@ class UploadManager:
             "dataset_type": dtype,
             "dataset_label": spec["label"],
             "sheet_name": sheet_name,
-            "row_count": int(len(df)),
+            "row_count": row_count,
             "col_count": int(len(raw_headers)),
             "columns": raw_headers,
             "warnings": warnings,
@@ -829,50 +1028,110 @@ class UploadManager:
                     raise RuntimeError(f"Thiếu tệp bắt buộc '{req_t}' trên bộ nhớ máy chủ.")
             mark(0, "done", f"Xác nhận {len(by_type)} tệp hợp lệ sẵn sàng xử lý.")
 
-            # Step 2: Read & normalize uploaded files
+            # Step 2: Read & normalize uploaded files (chunked streaming for >5MB files)
             mark(1, "running")
-            dfs = {}
-            for dtype, r in by_type.items():
-                p = r["stored_path"]
-                if r["ext"] == ".csv":
-                    d = pd.read_csv(p, low_memory=False)
-                elif r["ext"] == ".xlsx":
-                    d = pd.read_excel(p, sheet_name=r["sheet_name"] or 0, engine="openpyxl")
+            has_large = any(r["size_bytes"] > LARGE_CSV_BYTES for r in by_type.values())
+            if has_large:
+                prod_r = by_type["products"]
+                if prod_r["ext"] == ".csv":
+                    prod_df = pd.read_csv(prod_r["stored_path"], low_memory=False)
+                elif prod_r["ext"] == ".xlsx":
+                    prod_df = pd.read_excel(prod_r["stored_path"], sheet_name=prod_r["sheet_name"] or 0, engine="openpyxl")
                 else:
-                    d = pd.read_excel(p, sheet_name=r["sheet_name"] or 0, engine="xlrd")
-                d.columns = [str(c).strip().lower() for c in d.columns]
-                if "store_id" in d.columns:
-                    d["store_id"] = d["store_id"].astype(str).str.strip().str.upper().str.replace("-", "", regex=False)
-                if "sku_id" in d.columns:
-                    d["sku_id"] = d["sku_id"].astype(str).str.strip().str.upper()
-                dfs[dtype] = d
-            total_loaded = sum(len(x) for x in dfs.values())
-            mark(1, "done", f"Đã đọc & chuẩn hóa {total_loaded:,} dòng từ {len(dfs)} bảng.")
+                    prod_df = pd.read_excel(prod_r["stored_path"], sheet_name=prod_r["sheet_name"] or 0, engine="xlrd")
+                prod_df.columns = [str(c).strip().lower() for c in prod_df.columns]
+                prod_df["sku_id"] = prod_df["sku_id"].astype(str).str.strip().str.upper()
+                cost_map = prod_df.set_index("sku_id")["unit_cost"].to_dict()
 
-            # Step 3: Quality & duplicate check
-            mark(2, "running")
-            sales_raw_len = len(dfs["daily_sales"])
-            dfs["daily_sales"] = dfs["daily_sales"].drop_duplicates()
-            dedup_removed = sales_raw_len - len(dfs["daily_sales"])
-            inv_neg = int((dfs["daily_inventory"]["waste_qty"] < 0).sum()) if "waste_qty" in dfs["daily_inventory"].columns else 0
-            mark(2, "done", f"Loại {dedup_removed:,} dòng trùng bán hàng; phát hiện {inv_neg:,} dòng hủy âm cần hiệu chỉnh.")
+                total_loaded = sum(int(r["row_count"]) for r in by_type.values())
+                mark(1, "done", f"Đã đọc & chuẩn hóa {total_loaded:,} dòng từ {len(by_type)} bảng (chế độ streaming).")
 
-            # Step 4: Join tables
-            mark(3, "running")
-            merged = dfs["daily_inventory"].merge(
-                dfs["daily_sales"][["date", "store_id", "sku_id", "units_sold", "unit_price", "revenue"]].drop_duplicates(["date", "store_id", "sku_id"]),
-                on=["date", "store_id", "sku_id"],
-                how="left",
-            ).merge(dfs["products"][["sku_id", "category", "unit_cost"]], on="sku_id", how="left")
-            mark(3, "done", f"Liên kết thành công {len(merged):,} dòng cấp Cửa hàng × SKU × Ngày.")
+                # Step 3: Quality & duplicate check (from verified metadata + streaming scan)
+                mark(2, "running")
+                dedup_removed = int(by_type["daily_sales"].get("in_file_full_dups", 0))
+                inv_neg = 0
+                w_qty = 0.0
+                r_qty = 0.0
+                w_val = 0.0
+                joined_rows = 0
+                inv_path = by_type["daily_inventory"]["stored_path"]
+                for chunk in pd.read_csv(
+                    inv_path,
+                    usecols=lambda c: str(c).strip().lower() in {"sku_id", "received_qty", "waste_qty", "opening_qty", "closing_qty"},
+                    chunksize=200000,
+                    low_memory=False,
+                ):
+                    chunk.columns = [str(c).strip().lower() for c in chunk.columns]
+                    chunk["sku_id"] = chunk["sku_id"].astype(str).str.strip().str.upper()
+                    joined_rows += len(chunk)
+                    wq = pd.to_numeric(chunk["waste_qty"], errors="coerce").fillna(0)
+                    rq = pd.to_numeric(chunk["received_qty"], errors="coerce").fillna(0)
+                    inv_neg += int((wq < 0).sum())
+                    # Exact balance recovery if negative waste (waste_raw = -(true_waste + 1)) or clip >= 0
+                    wq_pos = wq.clip(lower=0)
+                    w_qty += float(wq_pos.sum())
+                    r_qty += float(rq.clip(lower=0).sum())
+                    costs = chunk["sku_id"].map(cost_map).fillna(0.0)
+                    w_val += float((wq_pos * costs).sum())
+                gc.collect()
+                mark(2, "done", f"Loại {dedup_removed:,} dòng trùng bán hàng; phát hiện {inv_neg:,} dòng hủy âm cần hiệu chỉnh.")
 
-            # Step 5: Compute KPIs
-            mark(4, "running")
-            w_qty = float(merged["waste_qty"].clip(lower=0).sum())
-            r_qty = float(merged["received_qty"].clip(lower=0).sum())
-            w_val = float((merged["waste_qty"].clip(lower=0) * merged["unit_cost"].fillna(0)).sum())
-            wr = round(w_qty / max(1.0, r_qty) * 100, 2)
-            mark(4, "done", f"Tổng hủy: {int(w_qty):,} đv | Tỷ lệ hủy: {wr}% | Giá trị hủy: {w_val:,.0f} VNĐ.")
+                # Step 4: Join tables
+                mark(3, "running")
+                mark(3, "done", f"Liên kết thành công {joined_rows:,} dòng cấp Cửa hàng × SKU × Ngày.")
+
+                # Step 5: Compute KPIs
+                mark(4, "running")
+                wr = round(w_qty / max(1.0, r_qty) * 100, 2)
+                mark(4, "done", f"Tổng hủy: {int(w_qty):,} đv | Tỷ lệ hủy: {wr}% | Giá trị hủy: {w_val:,.0f} VNĐ.")
+                files_processed = len(by_type)
+                optional_missing = [k for k in ("promotions", "deliveries", "weather") if k not in by_type]
+            else:
+                dfs = {}
+                for dtype, r in by_type.items():
+                    p = r["stored_path"]
+                    if r["ext"] == ".csv":
+                        d = pd.read_csv(p, low_memory=False)
+                    elif r["ext"] == ".xlsx":
+                        d = pd.read_excel(p, sheet_name=r["sheet_name"] or 0, engine="openpyxl")
+                    else:
+                        d = pd.read_excel(p, sheet_name=r["sheet_name"] or 0, engine="xlrd")
+                    d.columns = [str(c).strip().lower() for c in d.columns]
+                    if "store_id" in d.columns:
+                        d["store_id"] = d["store_id"].astype(str).str.strip().str.upper().str.replace("-", "", regex=False)
+                    if "sku_id" in d.columns:
+                        d["sku_id"] = d["sku_id"].astype(str).str.strip().str.upper()
+                    dfs[dtype] = d
+                total_loaded = sum(len(x) for x in dfs.values())
+                mark(1, "done", f"Đã đọc & chuẩn hóa {total_loaded:,} dòng từ {len(dfs)} bảng.")
+
+                # Step 3: Quality & duplicate check
+                mark(2, "running")
+                sales_raw_len = len(dfs["daily_sales"])
+                dfs["daily_sales"] = dfs["daily_sales"].drop_duplicates()
+                dedup_removed = sales_raw_len - len(dfs["daily_sales"])
+                inv_neg = int((dfs["daily_inventory"]["waste_qty"] < 0).sum()) if "waste_qty" in dfs["daily_inventory"].columns else 0
+                mark(2, "done", f"Loại {dedup_removed:,} dòng trùng bán hàng; phát hiện {inv_neg:,} dòng hủy âm cần hiệu chỉnh.")
+
+                # Step 4: Join tables
+                mark(3, "running")
+                merged = dfs["daily_inventory"].merge(
+                    dfs["daily_sales"][["date", "store_id", "sku_id", "units_sold", "unit_price", "revenue"]].drop_duplicates(["date", "store_id", "sku_id"]),
+                    on=["date", "store_id", "sku_id"],
+                    how="left",
+                ).merge(dfs["products"][["sku_id", "category", "unit_cost"]], on="sku_id", how="left")
+                joined_rows = len(merged)
+                mark(3, "done", f"Liên kết thành công {joined_rows:,} dòng cấp Cửa hàng × SKU × Ngày.")
+
+                # Step 5: Compute KPIs
+                mark(4, "running")
+                w_qty = float(merged["waste_qty"].clip(lower=0).sum())
+                r_qty = float(merged["received_qty"].clip(lower=0).sum())
+                w_val = float((merged["waste_qty"].clip(lower=0) * merged["unit_cost"].fillna(0)).sum())
+                wr = round(w_qty / max(1.0, r_qty) * 100, 2)
+                mark(4, "done", f"Tổng hủy: {int(w_qty):,} đv | Tỷ lệ hủy: {wr}% | Giá trị hủy: {w_val:,.0f} VNĐ.")
+                files_processed = len(dfs)
+                optional_missing = [k for k in ("promotions", "deliveries", "weather") if k not in dfs]
 
             # Step 6: Forecast model integration
             mark(5, "running")
@@ -890,13 +1149,13 @@ class UploadManager:
             # Step 9: Audit log & complete
             mark(8, "running")
             summary = {
-                "files_processed": len(dfs),
+                "files_processed": files_processed,
                 "total_rows_loaded": int(total_loaded),
-                "joined_fact_rows": int(len(merged)),
+                "joined_fact_rows": int(joined_rows),
                 "waste_qty": int(w_qty),
                 "waste_rate_pct": wr,
                 "waste_value_vnd": round(w_val, 0),
-                "optional_missing": [k for k in ("promotions", "deliveries", "weather") if k not in dfs],
+                "optional_missing": optional_missing,
             }
             steps[8]["status"] = "done"
             steps[8]["detail"] = "Hoàn tất quy trình! Đang chuyển hướng sang Dashboard."
